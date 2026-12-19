@@ -85,8 +85,8 @@
 .tarp-row:hover { border-color: var(--accent); }
 
 .tarp-row__thumb {
-    width: 52px;
-    height: 52px;
+    width: 3.25rem;
+    height: 3.25rem;
     flex: none;
     border-radius: var(--radius-sm);
     background: var(--accent-soft);
@@ -210,8 +210,8 @@
 }
 
 .nfc-waiting .icon {
-    width: 48px;
-    height: 48px;
+    width: 3rem;
+    height: 3rem;
     color: var(--accent-strong);
     animation: pulse 1.4s ease-in-out infinite;
 }
@@ -233,7 +233,7 @@
     margin-bottom: 0.75rem;
 }
 
-.photo-placeholder .icon { width: 36px; height: 36px; }
+.photo-placeholder .icon { width: 2.25rem; height: 36px; }
 
 .photo-wrap .photo { margin-bottom: 0.75rem; }
 

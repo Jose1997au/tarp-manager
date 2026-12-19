@@ -10,22 +10,26 @@ import { el } from "../lib/dom.js";
 const PUBLIC_LINKS = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
+    { href: "/settings", label: "Display" },
 ];
 
 const ADMIN_LINKS = [
     { href: "/admin/", label: "Tarps" },
     { href: "/admin/scans", label: "Scans" },
+    { href: "/settings?from=admin", label: "Display" },
     { href: "/cdn-cgi/access/logout", label: "Sign out", id: "sign_out" },
 ];
 
 function isCurrent(href) {
+    href = href.split("?")[0];
     const path = window.location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/");
     return path === href || (href !== "/" && href !== "/admin/" && path.startsWith(href));
 }
 
 class SiteHeader extends HTMLElement {
     connectedCallback() {
-        const admin = this.hasAttribute("admin");
+        const fromAdmin = new URLSearchParams(window.location.search).get("from") === "admin";
+        const admin = this.hasAttribute("admin") || fromAdmin;
         const links = admin ? ADMIN_LINKS : PUBLIC_LINKS;
 
         const nav = el("nav", { class: "site-nav", "aria-label": "Main" },

@@ -1,0 +1,190 @@
+/* Display settings (chosen on /settings, saved per phone).
+   js/prefs-boot.js sets these attributes on <html> before the page draws:
+     data-text-size="large" | "xl"   data-bold="on"   data-contrast="high"   data-motion="reduce"
+   Everything else on the site is sized in rem, so changing the root font size scales
+   text, buttons and inputs together. */
+
+/* ---------- Text size ---------- */
+html[data-text-size="large"] { font-size: 118.75%; } /* 19px */
+html[data-text-size="xl"]    { font-size: 137.5%; }  /* 22px */
+
+/* At bigger sizes, stack side-by-side things so nothing gets squeezed. */
+html[data-text-size="xl"] .specs,
+html[data-text-size="xl"] .two-col,
+html[data-text-size="large"] .two-col {
+    grid-template-columns: 1fr;
+}
+
+html[data-text-size="xl"] .lookup {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+html[data-text-size="xl"] .tarp-title {
+    flex-direction: column;
+}
+
+html[data-text-size="xl"] .segmented label {
+    flex-basis: 100%;
+}
+
+html[data-text-size="xl"] .tarp-row__thumb {
+    display: none; /* gives the ID and details the full width */
+}
+
+/* ---------- Bold text ---------- */
+html[data-bold="on"] body { font-weight: 600; }
+html[data-bold="on"] h1,
+html[data-bold="on"] h2,
+html[data-bold="on"] .btn,
+html[data-bold="on"] .spec dd { font-weight: 800; }
+
+/* ---------- High contrast ---------- */
+html[data-contrast="high"] {
+    --bg: #000;
+    --bg-raised: #111;
+    --bg-input: #1c1c1c;
+    --line: #9a94a3;
+    --text: #fff;
+    --text-dim: #e4e0ea;
+    --accent: #7a3fd0;
+    --accent-strong: #c9a6ff;
+    --accent-soft: rgba(201, 166, 255, 0.22);
+    --danger: #ff8fa3;
+    --shadow: none;
+}
+
+html[data-contrast="high"] body {
+    background: #000; /* no picture behind the text */
+}
+
+html[data-contrast="high"] .card,
+html[data-contrast="high"] .tarp-row,
+html[data-contrast="high"] .site-header,
+html[data-contrast="high"] .site-footer {
+    background: #000;
+    border-width: 2px;
+}
+
+html[data-contrast="high"] .banner { display: none; }
+
+html[data-contrast="high"] a:not(.btn):not(.brand):not(.tarp-row) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+html[data-contrast="high"] .input,
+html[data-contrast="high"] .btn,
+html[data-contrast="high"] .segmented span,
+html[data-contrast="high"] .chip {
+    border-width: 2px;
+}
+
+html[data-contrast="high"] .btn--primary { color: #fff; }
+
+html[data-contrast="high"] :focus-visible {
+    outline-width: 3px;
+}
+
+/* ---------- Less movement ---------- */
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ---------- Settings page ---------- */
+.setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+}
+
+.setting:last-child { border-bottom: none; }
+
+.setting__text strong { display: block; }
+.setting__text span { color: var(--text-dim); font-size: 0.9rem; }
+
+/* Big on/off switch */
+.switch {
+    position: relative;
+    flex: none;
+    width: 3.75rem;
+    height: 2.25rem;
+}
+
+.switch input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.switch span {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: var(--bg-input);
+    border: 2px solid var(--line);
+    transition: background 0.15s;
+    pointer-events: none;
+}
+
+.switch span::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0.25rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--text-dim);
+    transform: translateY(-50%);
+    transition: left 0.15s;
+}
+
+.switch input:checked + span {
+    background: var(--accent);
+    border-color: var(--accent-strong);
+}
+
+.switch input:checked + span::after {
+    left: calc(100% - 1.75rem);
+    background: #fff;
+}
+
+.switch input:focus-visible + span {
+    outline: 3px solid var(--accent-strong);
+    outline-offset: 2px;
+}
+
+.preview {
+    border: 2px dashed var(--line);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    margin-top: 0.9rem;
+}
+
+/* One-time hint on admin pages pointing to the Display settings */
+.display-hint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.display-hint p { flex-basis: 100%; font-weight: 600; }

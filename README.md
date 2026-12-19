@@ -20,6 +20,7 @@ and Access (admin login with emailed one-time codes).
 | Admin  | Opens a tarp → edits details, adds/deletes notes, adds a photo, deletes the tarp |
 | Admin  | **Add another tarp like this** → same details, next ID already filled in (fast for batches) |
 | Admin  | **Scans** → who scanned what, when, and roughly where (city only) |
+| Anyone | **Display** → bigger text, bold text, high contrast, less movement, slower messages (saved per phone) |
 
 Writing tags from the website works in **Chrome on Android**. iPhones can read tags fine; to
 *write* one on an iPhone, copy the tag link from the tarp page into an app like NFC Tools.

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="/js/prefs-boot.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Smart Scan | Display settings</title>
+    <meta name="theme-color" content="#171519">
+    <link rel="icon" href="/images/assets/EarthVector.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&display=swap">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/public.css">
+    <link rel="stylesheet" href="/css/accessibility.css">
+    <script type="module" src="/js/components/site-chrome.js"></script>
+    <script type="module" src="/js/pages/settings.js"></script>
+</head>
+<body>
+    <site-header></site-header>
+
+    <main>
+        <div class="page-title">
+            <div>
+                <h1>Display</h1>
+                <p>Make the app easier to read. These settings stay on this phone.</p>
+            </div>
+        </div>
+
+        <section class="card">
+            <div class="card__header"><h2>Text size</h2></div>
+            <div class="segmented" id="text_size" role="radiogroup" aria-label="Text size"></div>
+            <div class="preview" aria-hidden="true">
+                <p class="eyebrow">Preview</p>
+                <p style="font-size: 1.4rem; font-weight: 700" class="mono">1020-A1</p>
+                <p>10 x 20 ft · Back Wall · White</p>
+                <p class="muted small">This is how text will look everywhere in the app.</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card__header"><h2>Easier reading</h2></div>
+
+            <label class="setting">
+                <span class="setting__text"><strong>Bold text</strong><span>Thicker letters</span></span>
+                <span class="switch"><input type="checkbox" id="bold"><span></span></span>
+            </label>
+            <label class="setting">
+                <span class="setting__text"><strong>High contrast</strong><span>Brighter text on plain black, no background picture</span></span>
+                <span class="switch"><input type="checkbox" id="contrast"><span></span></span>
+            </label>
+            <label class="setting">
+                <span class="setting__text"><strong>Less movement</strong><span>Turns off animations</span></span>
+                <span class="switch"><input type="checkbox" id="reduceMotion"><span></span></span>
+            </label>
+            <label class="setting">
+                <span class="setting__text"><strong>Slower messages</strong><span>Pop-up messages like “Saved” stay on screen longer. Tap one to close it.</span></span>
+                <span class="switch"><input type="checkbox" id="longMessages"><span></span></span>
+            </label>
+        </section>
+
+        <div class="btn-row">
+            <a class="btn btn--primary" id="done_btn" href="/">Done</a>
+            <button class="btn" id="reset_btn" type="button">Back to normal</button>
+        </div>
+    </main>
+
+    <site-footer></site-footer>
+</body>
+</html>

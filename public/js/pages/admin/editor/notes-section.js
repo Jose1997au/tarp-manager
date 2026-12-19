@@ -16,7 +16,7 @@ export function setupNotesSection(tarp) {
             class: "btn btn--ghost btn--small",
             "aria-label": "Delete note",
             onclick: () => removeNote(note),
-        }, icon("trash"));
+        }, [icon("trash"), "Delete"]);
 
         const meta = [formatDateTime(note.created_at), shortName(note.author)].filter(Boolean).join(" · ");
         return el("li", { class: "note" }, [

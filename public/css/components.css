@@ -58,7 +58,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 48px;
+    min-height: 3rem;
     padding: 0.6rem 1.1rem;
     border-radius: 999px;
     border: 1px solid var(--line);
@@ -97,7 +97,7 @@
 .btn--ghost:hover { background: var(--accent-soft); color: var(--text); }
 
 .btn--small {
-    min-height: 36px;
+    min-height: 2.25rem;
     padding: 0.35rem 0.8rem;
     font-size: 0.875rem;
 }
@@ -137,16 +137,16 @@
 textarea.input,
 select.input {
     width: 100%;
-    min-height: 48px;
+    min-height: 3rem;
     padding: 0.65rem 0.85rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--line);
     background: var(--bg-input);
-    font-size: 1rem; /* 16px stops iPhone from zooming in */
+    font-size: max(1rem, 16px); /* 16px+ stops iPhone from zooming in */
 }
 
 textarea.input {
-    min-height: 96px;
+    min-height: 6rem;
     resize: vertical;
 }
 
@@ -176,7 +176,7 @@ textarea.input {
 
 .segmented label {
     flex: 1 1 0;
-    min-width: 80px;
+    min-width: 5rem;
 }
 
 .segmented input {
@@ -189,7 +189,7 @@ textarea.input {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
+    min-height: 3rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--line);
     background: var(--bg-input);

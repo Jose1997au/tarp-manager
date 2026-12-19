@@ -30,8 +30,8 @@
 }
 
 .brand img {
-    width: 32px;
-    height: 32px;
+    width: 2rem;
+    height: 2rem;
     flex: none;
 }
 
@@ -50,6 +50,7 @@
 
 .site-nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.25rem;
 }
 
@@ -107,9 +108,21 @@ main {
     background: rgba(23, 21, 25, 0.92);
 }
 
-/* Narrow phones: tighter nav so the header stays on one line */
-@media (max-width: 420px) {
-    .site-header__inner { gap: 0.4rem; padding: 0.6rem 0.75rem; }
-    .site-nav a { padding: 0.4rem 0.5rem; font-size: 0.85rem; }
-    .brand__sub { display: none; }
+/* Phones: logo on the first row, nav links spread across a second row (big tap targets) */
+@media (max-width: 560px) {
+    .site-header__inner {
+        flex-wrap: wrap;
+        row-gap: 0.4rem;
+        padding: 0.6rem 0.75rem;
+    }
+    .site-nav {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .site-nav a {
+        flex: 1;
+        text-align: center;
+        padding: 0.5rem 0.25rem;
+        font-size: 0.9rem;
+    }
 }
