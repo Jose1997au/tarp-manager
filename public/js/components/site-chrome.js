@@ -1,8 +1,9 @@
 // Shared header and footer, so the nav lives in one place instead of being copied into every page.
+// Layout follows the original site: page name, "Smart Scan" under it, a line, then the links.
 //
-//   <site-header></site-header>                 public nav (Home, About)
-//   <site-header admin></site-header>           admin nav (Tarps, Scans, Sign out)
-//   <site-header banner></site-header>          also shows the purple banner image
+//   <site-header heading="Tarp Details" banner></site-header>   public nav (Home, About, Display)
+//   <site-header heading="Tarps" admin></site-header>           admin nav (Tarps, Scans, Display, Sign out)
+//   banner        -> shows the purple banner image under the header
 //   <site-footer></site-footer>
 
 import { el } from "../lib/dom.js";
@@ -35,20 +36,17 @@ class SiteHeader extends HTMLElement {
         const fromAdmin = new URLSearchParams(window.location.search).get("from") === "admin";
         const admin = this.hasAttribute("admin") || fromAdmin;
         const links = admin ? ADMIN_LINKS : PUBLIC_LINKS;
+        const heading = this.getAttribute("heading") || "Smart Scan";
 
-        const nav = el("nav", { class: "site-nav", "aria-label": t("Main") },
-            links.map((l) => el("a", { href: l.href, id: l.id, "aria-current": isCurrent(l.href) ? "page" : null }, t(l.label)))
-        );
-
-        const brand = el("a", { class: "brand", href: admin ? "/admin/" : "/" }, [
-            el("img", { src: "/images/assets/EarthVector.png", alt: "", width: 32, height: 32 }),
-            el("span", { class: "brand__name" }, [
-                "Smart Scan",
-                el("span", { class: "brand__sub" }, t(admin ? "Admin" : "Tarp Manager")),
-            ]),
+        const header = el("header", { class: "site-header" }, [
+            el("h1", { class: "site-header__title", id: "page_heading", dataset: { i18nKey: heading } }, t(heading)),
+            el("span", { class: "site-header__sub" }, admin ? `Smart Scan · ${t("Admin")}` : "Smart Scan"),
+            el("hr", { class: "site-header__rule" }),
+            el("nav", { class: "site-nav", "aria-label": t("Main") },
+                links.map((l) => el("a", { href: l.href, id: l.id, "aria-current": isCurrent(l.href) ? "page" : null }, t(l.label)))
+            ),
         ]);
 
-        const header = el("header", { class: "site-header" }, el("div", { class: "site-header__inner" }, [brand, nav]));
         this.replaceWith(header, ...(this.hasAttribute("banner") ? [el("div", { class: "banner", role: "presentation" })] : []));
     }
 }

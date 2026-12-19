@@ -22,28 +22,23 @@
     <script type="module" src="/js/pages/admin/scans.js"></script>
 </head>
 <body>
-    <site-header admin></site-header>
+    <site-header heading="Scan Logs" admin banner></site-header>
 
     <main>
         <!-- Shown until we know who is signed in -->
         <section id="gate" class="card gate">
-            <p id="gate_message" class="muted" data-i18n>Checking sign-in…</p>
+            <p id="gate_message" data-i18n>Checking sign-in…</p>
             <a id="gate_action" class="btn btn--primary hidden" href="/admin/" data-i18n>Sign in</a>
         </section>
 
         <div id="page" class="stack hidden">
-            <div class="page-title">
-                <div>
-                    <h1 data-i18n>Scan history</h1>
-                    <p id="scan_subtitle" data-i18n>Most recent NFC scans</p>
-                </div>
-                <a class="btn btn--small hidden" id="clear_filter" href="/admin/scans" data-i18n>Show all tarps</a>
-            </div>
+            <h2 class="section-title" id="scan_subtitle" data-i18n>Recent Scans</h2>
+            <a class="btn btn--small hidden" id="clear_filter" href="/admin/scans" style="align-self: center" data-i18n>Show all tarps</a>
 
-            <section class="card">
+            <section class="card card--flush">
+                <div class="card__header"><h2 data-i18n>Recent Scan Logs</h2></div>
                 <ul class="scan-list" id="scans"></ul>
             </section>
-            <p class="small muted" data-i18n>Only the city is recorded for each scan. Scans older than a year are removed automatically.</p>
         </div>
     </main>
 </body>

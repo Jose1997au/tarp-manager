@@ -19,52 +19,53 @@
     <script type="module" src="/js/pages/tarp.js"></script>
 </head>
 <body>
-    <site-header banner></site-header>
+    <site-header heading="Tarp Details" banner></site-header>
 
     <main>
         <!-- Shown while loading -->
-        <section id="loading" class="card" aria-busy="true">
-            <div class="skeleton" style="width: 40%; height: 1.6rem"></div>
-            <div class="specs" style="margin-top: 1rem">
-                <div class="skeleton" style="height: 3.6rem"></div>
-                <div class="skeleton" style="height: 3.6rem"></div>
-                <div class="skeleton" style="height: 3.6rem"></div>
-                <div class="skeleton" style="height: 3.6rem"></div>
+        <section id="loading" class="card card--flush" aria-busy="true">
+            <div class="card__header"><h2 data-i18n>Tarp Profile</h2></div>
+            <div style="padding: 1rem; display: grid; gap: 0.75rem">
+                <div class="skeleton" style="height: 1.5rem"></div>
+                <div class="skeleton" style="height: 1.5rem"></div>
+                <div class="skeleton" style="height: 1.5rem"></div>
+                <div class="skeleton" style="height: 1.5rem"></div>
             </div>
         </section>
 
         <!-- Shown if the tarp can't be loaded -->
         <section id="error" class="card hidden">
-            <h1 data-i18n>Tarp not found</h1>
-            <p class="muted" id="error_message" style="margin-top: 0.5rem"></p>
-            <a class="btn btn--block" href="/" style="margin-top: 1rem" data-i18n>Back to home</a>
+            <div class="card__header"><h2 data-i18n>Tarp not found</h2></div>
+            <p class="center" id="error_message"></p>
+            <a class="btn btn--primary btn--block" href="/" style="margin-top: 1rem" data-i18n>Back to home</a>
         </section>
 
         <!-- The tarp -->
         <div id="content" class="stack hidden">
-            <section class="card">
-                <div class="tarp-title">
-                    <div>
-                        <p class="eyebrow" data-i18n>Tarp ID</p>
-                        <h1 class="mono" id="tarp_id"></h1>
+            <h2 class="section-title" data-i18n>Specifications</h2>
+
+            <div class="tarp-layout">
+                <section class="card card--flush">
+                    <div class="card__header">
+                        <h2 data-i18n>Tarp Profile</h2>
+                        <a id="edit_link" class="card__action hidden" href="#" data-i18n>Edit</a>
                     </div>
-                    <a id="edit_link" class="btn btn--small hidden" href="#"><span data-icon="edit"></span><span data-i18n>Edit</span></a>
-                </div>
+                    <dl class="specs">
+                        <div class="spec"><dt data-i18n>Tarp ID</dt><dd class="mono" id="tarp_id"></dd></div>
+                        <div class="spec"><dt data-i18n>Size</dt><dd id="size"></dd></div>
+                        <div class="spec"><dt data-i18n>Type</dt><dd id="type"></dd></div>
+                        <div class="spec"><dt data-i18n>Color</dt><dd id="color"></dd></div>
+                        <div class="spec"><dt data-i18n>Weight</dt><dd id="weight"></dd></div>
+                    </dl>
+                </section>
 
                 <img id="tarp_photo" class="photo hidden" alt="Photo of this tarp" data-i18n-attr="alt">
+            </div>
 
-                <dl class="specs">
-                    <div class="spec"><dt data-i18n>Size</dt><dd id="size"></dd></div>
-                    <div class="spec"><dt data-i18n>Type</dt><dd id="type"></dd></div>
-                    <div class="spec"><dt data-i18n>Color</dt><dd id="color"></dd></div>
-                    <div class="spec"><dt data-i18n>Weight</dt><dd id="weight"></dd></div>
-                </dl>
-            </section>
+            <h2 class="section-title" data-i18n>Tarp Notes</h2>
 
-            <section class="card">
-                <div class="card__header">
-                    <h2 data-i18n>Notes</h2>
-                </div>
+            <section class="card card--flush">
+                <div class="card__header"><h2 data-i18n>Notes</h2></div>
                 <ul id="notes" class="note-list"></ul>
             </section>
 

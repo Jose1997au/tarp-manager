@@ -1,25 +1,28 @@
-/* Base: colors, fonts, resets. Change the look of the whole site from the variables below. */
+/* Base: colors, fonts, resets. The look follows the original Smart Scan site:
+   white page, dark header, purple gradient table headers, yellow buttons. */
 
 :root {
-    --bg: #171519;
-    --bg-raised: #211e25;
-    --bg-input: #2a2630;
-    --line: #3a3442;
-    --text: #f2eff5;
-    --text-dim: #a59fae;
-    --accent: #8b5cc7;          /* purple from the banner */
-    --accent-strong: #a575e0;
-    --accent-soft: rgba(139, 92, 199, 0.18);
-    --green: #93d199;           /* the globe logo */
-    --danger: #e0627a;
-    --danger-soft: rgba(224, 98, 122, 0.14);
-    --warn: #e5b45c;
+    --page: #ffffff;
+    --panel: #ffffff;
+    --row-alt: #dddddd;          /* striped table rows, from the original */
+    --input: #ffffff;
+    --line: #bdbdbd;             /* table borders, from the original */
+    --rule: #8a8a8a;             /* the lines above/below section titles */
+    --text: #171519;
+    --text-dim: #5b5662;
+    --dark: #171519;             /* header and footer */
+    --on-dark: #ffffff;
+    --header-grad: linear-gradient(0deg, #312d3c, #948da8);   /* "Tarp Profile" bar */
+    --yellow-grad: linear-gradient(0deg, #f0ff23, #faffb2);   /* buttons */
+    --yellow-edge: #b9c400;
+    --accent: #6b3fa0;           /* links, focus */
+    --accent-soft: rgba(107, 63, 160, 0.12);
+    --danger: #c8283f;
+    --danger-soft: rgba(200, 40, 63, 0.1);
 
-    --radius: 14px;
-    --radius-sm: 10px;
-    --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    --radius: 6px;
     --font: "Geom", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --max-width: 720px;
+    --max-width: 1100px;
 }
 
 *,
@@ -39,46 +42,39 @@ body {
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    background: var(--bg) url("/images/assets/background.webp") center / cover fixed no-repeat;
+    background: var(--page);
     color: var(--text);
     font-family: var(--font);
     font-size: 1rem;
     line-height: 1.5;
 }
 
-h1, h2, h3, p {
-    margin: 0;
-}
-
+h1, h2, h3, p { margin: 0; }
 h1 { font-size: 1.6rem; line-height: 1.2; }
 h2 { font-size: 1.15rem; }
 h3 { font-size: 1rem; }
 
-a {
-    color: var(--accent-strong);
-}
+a { color: var(--accent); }
 
 img {
     max-width: 100%;
     display: block;
 }
 
-button,
-input,
-select,
-textarea {
+button, input, select, textarea {
     font: inherit;
     color: inherit;
 }
 
 :focus-visible {
-    outline: 2px solid var(--accent-strong);
+    outline: 3px solid var(--accent);
     outline-offset: 2px;
 }
 
 .muted { color: var(--text-dim); }
 .small { font-size: 0.875rem; }
 .mono  { font-variant-numeric: tabular-nums; }
+.center { text-align: center; }
 .hidden { display: none !important; }
 
 .visually-hidden {

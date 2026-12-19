@@ -100,7 +100,7 @@ export function setupDetailsForm({ mode, tarp, allTarps, onCreated, onUpdated })
     } else {
         idInput.value = tarp.id;
         idInput.readOnly = true;
-        $("id_hint").textContent = t("The ID is written on the NFC tag, so it can't be changed. Delete and re-add the tarp if it's wrong.");
+        $("id_field").classList.add("hidden"); // the ID is on the tag, so it can't change (it's shown in the title)
         $("first_note_field").classList.add("hidden");
         saveBtn.textContent = t("Save changes");
     }

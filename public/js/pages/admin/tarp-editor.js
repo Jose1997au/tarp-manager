@@ -7,7 +7,7 @@
 import { $, queryParam } from "../../lib/dom.js";
 import { adminApi } from "../../lib/api.js";
 import { confirmDialog } from "../../lib/dialog.js";
-import { toastError } from "../../lib/toast.js";
+import { toastError, toastSuccess } from "../../lib/toast.js";
 import { startAdminPage } from "./session.js";
 import { setupDetailsForm } from "./editor/details-form.js";
 import { setupNfcSection } from "./editor/nfc-section.js";
@@ -40,7 +40,7 @@ async function setupEdit(allTarps) {
         tarp = await adminApi.getTarp(editId);
     } catch (err) {
         $("details_form").classList.add("hidden");
-        $("title").textContent = t("Not found");
+        $("mode_label").textContent = t("Not found");
         toastError(err.message);
         return;
     }
@@ -56,7 +56,8 @@ async function setupEdit(allTarps) {
     $("all_scans_link").href = `/admin/scans?tarp=${encodeURIComponent(tarp.id)}`;
 
     if (queryParam("created")) {
-        $("created_notice").classList.remove("hidden");
+        toastSuccess(t("Saved. Now write the NFC tag."));
+        $("nfc_card").scrollIntoView({ block: "start" });
         // tidy the URL so a refresh doesn't show the notice again
         history.replaceState(null, "", `/admin/tarp?id=${encodeURIComponent(tarp.id)}`);
     }

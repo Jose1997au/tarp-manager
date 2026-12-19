@@ -19,32 +19,27 @@
     <script type="module" src="/js/pages/home.js"></script>
 </head>
 <body>
-    <site-header banner></site-header>
+    <site-header heading="Home" banner></site-header>
 
     <main>
-        <section class="card hero">
-            <span class="hero__icon" data-icon="scan"></span>
-            <h1 data-i18n>Scan a tarp to see its details</h1>
-            <p class="muted" data-i18n>
-                Every tarp has an NFC tag sewn in. Hold the top of your phone near the tag and its
-                size, type and notes pop up. No app needed.
-            </p>
+        <h2 class="section-title" data-i18n>Look Up a Tarp</h2>
+
+        <section class="card">
+            <div class="card__header"><h2 data-i18n>Scan the tag</h2></div>
+            <p class="center" data-i18n>Hold your phone near the tag sewn into the tarp. Its details open right up.</p>
         </section>
 
         <section class="card">
+            <div class="card__header"><h2 data-i18n>Or type the tarp ID</h2></div>
             <form id="lookup_form" class="lookup">
-                <label class="field">
-                    <span data-i18n>Have a tarp ID?</span>
-                    <input class="input mono" id="lookup_id" name="id" placeholder="e.g. 1020-A1"
-                           autocomplete="off" autocapitalize="characters" spellcheck="false" required data-i18n-attr="placeholder">
-                </label>
+                <label class="visually-hidden" for="lookup_id" data-i18n>Tarp ID</label>
+                <input class="input mono" id="lookup_id" name="id" placeholder="e.g. 1020-A1" data-i18n-attr="placeholder"
+                       autocomplete="off" autocapitalize="characters" spellcheck="false" required>
                 <button class="btn btn--primary" type="submit" data-i18n>Look up</button>
             </form>
         </section>
 
-        <p class="center small muted">
-            <span data-i18n>Family admin?</span> <a href="/admin/" data-i18n>Sign in to manage tarps</a>
-        </p>
+        <p class="center small"><span data-i18n>Family admin?</span> <a href="/admin/" data-i18n>Sign in to manage tarps</a></p>
     </main>
 
     <site-footer></site-footer>

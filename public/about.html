@@ -18,33 +18,23 @@
     <script type="module" src="/js/components/site-chrome.js"></script>
 </head>
 <body>
-    <site-header banner></site-header>
+    <site-header heading="About" banner></site-header>
 
     <main>
-        <h1 data-i18n>About</h1>
+        <h2 class="section-title">FAQ</h2>
 
-        <section class="card faq">
-            <h2 data-i18n>What is this website?</h2>
-            <p data-i18n>
-                A system for managing tent tarps using NFC tags and a unique ID for every tarp.
-                Scanning a tag instantly identifies the tarp and shows its information.
-            </p>
-        </section>
+        <section class="card card--flush faq">
+            <h3 data-i18n>What is this?</h3>
+            <p data-i18n>Every one of our tarps has an NFC tag sewn into it. Tap it with your phone and you'll see that tarp's size, type, color and any notes on it. No app needed.</p>
 
-        <section class="card faq">
-            <h2 data-i18n>Why was this made?</h2>
-            <p data-i18n>
-                Keeping track of a lot of event tarps gets messy fast. This cuts down on confusion,
-                saves time, and makes it easy to know which tarp is which without guessing.
-            </p>
-        </section>
+            <h3 data-i18n>Why'd I make it?</h3>
+            <p data-i18n>My dad has a lot of event tarps, and keeping track of which one is which got messy fast. I made this so we don't have to guess anymore.</p>
 
-        <section class="card faq">
-            <h2 data-i18n>How does it work?</h2>
-            <p data-i18n>
-                Each tarp has an NFC tag. Hold a phone near the tag and the tarp's details open
-                in the browser. No app or setup required.
-            </p>
+            <h3 data-i18n>Who's it for?</h3>
+            <p data-i18n>Our family's tarps. If you just scanned one, you're in the right place.</p>
+
+            <h3 data-i18n>How does it work?</h3>
+            <p data-i18n>Each tarp gets its own ID and its own tag. Scan the tag and the tarp's info comes right up. That's it.</p>
         </section>
     </main>
 

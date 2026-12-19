@@ -215,6 +215,51 @@ const ES = {
         "De cada escaneo solo se guarda la ciudad. Los escaneos de más de un año se borran solos.",
     "Unknown location": "Lugar desconocido",
 
+    // ---------- Old-style layout (page titles, section titles, panel bars) ----------
+    "Tarp Details": "Datos de la lona",
+    "Tarp Editor": "Editar lona",
+    "Scan Logs": "Registro de escaneos",
+    "Not Found": "No encontrada",
+    "Look Up a Tarp": "Buscar una lona",
+    "Scan the tag": "Escanee la etiqueta",
+    "Hold your phone near the tag sewn into the tarp. Its details open right up.":
+        "Acerque su teléfono a la etiqueta cosida en la lona. Sus datos se abren solos.",
+    "Or type the tarp ID": "O escriba el número de la lona",
+    "Specifications": "Especificaciones",
+    "Tarp Profile": "Ficha de la lona",
+    "Tarp Notes": "Notas de la lona",
+    "All Tarps": "Todas las lonas",
+    "All Registered Tarps": "Lonas registradas",
+    "Registered | {n}": "Registradas | {n}",
+    "Last scan": "Último escaneo",
+    "NFC Tag": "Etiqueta NFC",
+    "Recent Scans": "Escaneos recientes",
+    "Recent Scan Logs": "Últimos escaneos",
+    "View": "Ver",
+    "Saved. Now write the NFC tag.": "Guardada. Ahora grabe la etiqueta NFC.",
+    "Writing tags only works in Chrome on Android. On iPhone, copy the link into the NFC Tools app.":
+        "Grabar etiquetas solo funciona en Chrome en Android. En iPhone, copie el enlace en la aplicación NFC Tools.",
+    "Display Settings": "Ajustes de pantalla",
+    "Saved on this phone.": "Se guarda en este teléfono.",
+    "Automatic": "Automático",
+    "Black and white": "Blanco y negro",
+    "No animations": "Sin animaciones",
+    "Messages stay up longer": "Los avisos duran más",
+    "10 x 20 ft": "10 x 20 pies",
+
+    // ---------- About ----------
+    "What is this?": "¿Qué es esto?",
+    "Every one of our tarps has an NFC tag sewn into it. Tap it with your phone and you'll see that tarp's size, type, color and any notes on it. No app needed.":
+        "Cada una de nuestras lonas tiene una etiqueta NFC cosida. Acerque su teléfono y verá la medida, el tipo, el color y las notas de esa lona. No necesita ninguna aplicación.",
+    "Why'd I make it?": "¿Por qué lo hice?",
+    "My dad has a lot of event tarps, and keeping track of which one is which got messy fast. I made this so we don't have to guess anymore.":
+        "Mi papá tiene muchas lonas para eventos, y saber cuál es cuál se volvió un desorden muy rápido. Hice esto para ya no tener que adivinar.",
+    "Who's it for?": "¿Para quién es?",
+    "Our family's tarps. If you just scanned one, you're in the right place.":
+        "Para las lonas de nuestra familia. Si acaba de escanear una, está en el lugar correcto.",
+    "Each tarp gets its own ID and its own tag. Scan the tag and the tarp's info comes right up. That's it.":
+        "Cada lona tiene su propio número y su propia etiqueta. Escanee la etiqueta y aparece la información de la lona. Así de fácil.",
+
     // ---------- Times ----------
     "just now": "justo ahora",
     "{n} min ago": "hace {n} min",
@@ -265,7 +310,7 @@ const ES_VALUES = {
 };
 
 export const LANGUAGES = [
-    { value: "auto", label: "Automatic (phone's language)" },
+    { value: "auto", label: "Automatic" },
     { value: "en", label: "English" },
     { value: "es", label: "Español" },
 ];

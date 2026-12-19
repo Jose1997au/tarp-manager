@@ -19,52 +19,47 @@
     <script type="module" src="/js/pages/settings.js"></script>
 </head>
 <body>
-    <site-header></site-header>
+    <site-header heading="Display" banner></site-header>
 
     <main>
-        <div class="page-title">
-            <div>
-                <h1 data-i18n>Display</h1>
-                <p data-i18n>Make the app easier to read. These settings stay on this phone.</p>
-            </div>
+        <h2 class="section-title" data-i18n>Display Settings</h2>
+        <p class="center muted" data-i18n>Saved on this phone.</p>
+
+        <div class="settings-grid">
+            <section class="card">
+                <div class="card__header"><h2>Language · Idioma</h2></div>
+                <div class="segmented segmented--stack" id="language" role="radiogroup" aria-label="Language" data-i18n-attr="aria-label"></div>
+            </section>
+
+            <section class="card">
+                <div class="card__header"><h2 data-i18n>Text size</h2></div>
+                <div class="segmented" id="text_size" role="radiogroup" aria-label="Text size" data-i18n-attr="aria-label"></div>
+                <dl class="specs preview" aria-hidden="true">
+                    <div class="spec"><dt data-i18n>Tarp ID</dt><dd class="mono">1020-A1</dd></div>
+                    <div class="spec"><dt data-i18n>Size</dt><dd data-i18n>10 x 20 ft</dd></div>
+                </dl>
+            </section>
+
+            <section class="card card--flush">
+                <div class="card__header"><h2 data-i18n>Easier reading</h2></div>
+                <label class="setting">
+                    <span class="setting__text"><strong data-i18n>Bold text</strong></span>
+                    <span class="switch"><input type="checkbox" id="bold"><span></span></span>
+                </label>
+                <label class="setting">
+                    <span class="setting__text"><strong data-i18n>High contrast</strong><span data-i18n>Black and white</span></span>
+                    <span class="switch"><input type="checkbox" id="contrast"><span></span></span>
+                </label>
+                <label class="setting">
+                    <span class="setting__text"><strong data-i18n>Less movement</strong><span data-i18n>No animations</span></span>
+                    <span class="switch"><input type="checkbox" id="reduceMotion"><span></span></span>
+                </label>
+                <label class="setting">
+                    <span class="setting__text"><strong data-i18n>Slower messages</strong><span data-i18n>Messages stay up longer</span></span>
+                    <span class="switch"><input type="checkbox" id="longMessages"><span></span></span>
+                </label>
+            </section>
         </div>
-
-        <section class="card">
-            <div class="card__header"><h2>Language · Idioma</h2></div>
-            <div class="segmented segmented--stack" id="language" role="radiogroup" aria-label="Language" data-i18n-attr="aria-label"></div>
-        </section>
-
-        <section class="card">
-            <div class="card__header"><h2 data-i18n>Text size</h2></div>
-            <div class="segmented" id="text_size" role="radiogroup" aria-label="Text size" data-i18n-attr="aria-label"></div>
-            <div class="preview" aria-hidden="true">
-                <p class="eyebrow" data-i18n>Preview</p>
-                <p style="font-size: 1.4rem; font-weight: 700" class="mono">1020-A1</p>
-                <p data-i18n>10 x 20 ft · Back Wall · White</p>
-                <p class="muted small" data-i18n>This is how text will look everywhere in the app.</p>
-            </div>
-        </section>
-
-        <section class="card">
-            <div class="card__header"><h2 data-i18n>Easier reading</h2></div>
-
-            <label class="setting">
-                <span class="setting__text"><strong data-i18n>Bold text</strong><span data-i18n>Thicker letters</span></span>
-                <span class="switch"><input type="checkbox" id="bold"><span></span></span>
-            </label>
-            <label class="setting">
-                <span class="setting__text"><strong data-i18n>High contrast</strong><span data-i18n>Brighter text on plain black, no background picture</span></span>
-                <span class="switch"><input type="checkbox" id="contrast"><span></span></span>
-            </label>
-            <label class="setting">
-                <span class="setting__text"><strong data-i18n>Less movement</strong><span data-i18n>Turns off animations</span></span>
-                <span class="switch"><input type="checkbox" id="reduceMotion"><span></span></span>
-            </label>
-            <label class="setting">
-                <span class="setting__text"><strong data-i18n>Slower messages</strong><span data-i18n>Pop-up messages like “Saved” stay on screen longer. Tap one to close it.</span></span>
-                <span class="switch"><input type="checkbox" id="longMessages"><span></span></span>
-            </label>
-        </section>
 
         <div class="btn-row">
             <a class="btn btn--primary" id="done_btn" href="/" data-i18n>Done</a>

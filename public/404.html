@@ -16,12 +16,12 @@
     <script type="module" src="/js/components/site-chrome.js"></script>
 </head>
 <body>
-    <site-header></site-header>
+    <site-header heading="Not Found" banner></site-header>
     <main>
         <section class="card">
-            <h1 data-i18n>Page not found</h1>
-            <p class="muted" style="margin: 0.5rem 0 1rem" data-i18n>That link doesn't go anywhere.</p>
-            <a class="btn btn--block" href="/" data-i18n>Back to home</a>
+            <div class="card__header"><h2 data-i18n>Page not found</h2></div>
+            <p class="center" data-i18n>That link doesn't go anywhere.</p>
+            <a class="btn btn--primary btn--block" href="/" style="margin-top: 1rem" data-i18n>Back to home</a>
         </section>
     </main>
     <site-footer></site-footer>

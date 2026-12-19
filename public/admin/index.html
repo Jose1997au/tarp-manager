@@ -22,42 +22,52 @@
     <script type="module" src="/js/pages/admin/dashboard.js"></script>
 </head>
 <body>
-    <site-header admin></site-header>
+    <site-header heading="Tarps" admin banner></site-header>
 
     <main>
         <!-- Shown until we know who is signed in -->
         <section id="gate" class="card gate">
-            <p id="gate_message" class="muted" data-i18n>Checking sign-in…</p>
+            <p id="gate_message" data-i18n>Checking sign-in…</p>
             <a id="gate_action" class="btn btn--primary hidden" href="/admin/" data-i18n>Sign in</a>
         </section>
 
         <div id="page" class="stack hidden">
-            <div class="page-title">
-                <div>
-                    <h1 data-i18n>Tarps</h1>
-                    <p id="tarp_count"></p>
-                </div>
-                <p class="small" id="signed_in_as"></p>
-            </div>
+            <h2 class="section-title" data-i18n>All Tarps</h2>
 
             <div class="toolbar">
                 <label class="search">
                     <span class="visually-hidden" data-i18n>Search tarps</span>
                     <span data-icon="search"></span>
-                    <input class="input" id="search" type="search" placeholder="Search ID, size, color, type…"
-                           autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-attr="placeholder">
+                    <input class="input" id="search" type="search" placeholder="Search ID, size, color, type…" data-i18n-attr="placeholder"
+                           autocomplete="off" autocapitalize="off" spellcheck="false">
                 </label>
-                <div class="chips" id="type_filters" role="group" aria-label="Filter by type" data-i18n-attr="aria-label"></div>
+                <a class="btn btn--primary toolbar__add" href="/admin/tarp?new"><span data-icon="plus"></span><span data-i18n>Add tarp</span></a>
             </div>
+            <div class="chips" id="type_filters" role="group" aria-label="Filter by type" data-i18n-attr="aria-label"></div>
 
-            <ul class="tarp-list" id="tarp_list"></ul>
+            <section class="card card--flush">
+                <div class="card__header"><h2 data-i18n>All Registered Tarps</h2></div>
+                <p class="count-row" id="tarp_count"></p>
+                <table class="tarp-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n>Tarp ID</th>
+                            <th class="wide" data-i18n>Size</th>
+                            <th class="wide" data-i18n>Type</th>
+                            <th class="wide" data-i18n>Color</th>
+                            <th class="wide" data-i18n>Weight</th>
+                            <th class="wide" data-i18n>Notes</th>
+                            <th class="wide" data-i18n>Last scan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tarp_list"></tbody>
+                </table>
+            </section>
         </div>
     </main>
 
     <div class="action-bar hidden" id="action_bar">
-        <div class="action-bar__inner">
-            <a class="btn btn--primary" href="/admin/tarp?new"><span data-icon="plus"></span><span data-i18n>Add tarp</span></a>
-        </div>
+        <a class="btn btn--primary btn--block" href="/admin/tarp?new"><span data-icon="plus"></span><span data-i18n>Add tarp</span></a>
     </div>
 </body>
 </html>

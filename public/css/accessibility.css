@@ -1,26 +1,25 @@
 /* Display settings (chosen on /settings, saved per phone).
    js/prefs-boot.js sets these attributes on <html> before the page draws:
      data-text-size="large" | "xl"   data-bold="on"   data-contrast="high"   data-motion="reduce"
-   Everything else on the site is sized in rem, so changing the root font size scales
-   text, buttons and inputs together. */
+   Everything is sized in rem, so changing the root font size scales text, buttons and inputs together. */
 
 /* ---------- Text size ---------- */
 html[data-text-size="large"] { font-size: 118.75%; } /* 19px */
 html[data-text-size="xl"]    { font-size: 137.5%; }  /* 22px */
 
 /* At bigger sizes, stack side-by-side things so nothing gets squeezed. */
-html[data-text-size="xl"] .specs,
+html[data-text-size="large"] .two-col,
 html[data-text-size="xl"] .two-col,
-html[data-text-size="large"] .two-col {
+html[data-text-size="xl"] .spec {
     grid-template-columns: 1fr;
 }
 
-html[data-text-size="xl"] .lookup {
-    flex-direction: column;
-    align-items: stretch;
+html[data-text-size="xl"] .spec dt {
+    border-right: 0;
+    padding-bottom: 0;
 }
 
-html[data-text-size="xl"] .tarp-title {
+html[data-text-size="xl"] .lookup {
     flex-direction: column;
 }
 
@@ -28,8 +27,8 @@ html[data-text-size="xl"] .segmented label {
     flex-basis: 100%;
 }
 
-html[data-text-size="xl"] .tarp-row__thumb {
-    display: none; /* gives the ID and details the full width */
+html[data-text-size="xl"] .tarp-table .tarp-row__details {
+    white-space: normal;
 }
 
 /* ---------- Bold text ---------- */
@@ -39,52 +38,38 @@ html[data-bold="on"] h2,
 html[data-bold="on"] .btn,
 html[data-bold="on"] .spec dd { font-weight: 800; }
 
-/* ---------- High contrast ---------- */
+/* ---------- High contrast: pure black on white, thicker lines ---------- */
 html[data-contrast="high"] {
-    --bg: #000;
-    --bg-raised: #111;
-    --bg-input: #1c1c1c;
-    --line: #9a94a3;
-    --text: #fff;
-    --text-dim: #e4e0ea;
-    --accent: #7a3fd0;
-    --accent-strong: #c9a6ff;
-    --accent-soft: rgba(201, 166, 255, 0.22);
-    --danger: #ff8fa3;
-    --shadow: none;
-}
-
-html[data-contrast="high"] body {
-    background: #000; /* no picture behind the text */
-}
-
-html[data-contrast="high"] .card,
-html[data-contrast="high"] .tarp-row,
-html[data-contrast="high"] .site-header,
-html[data-contrast="high"] .site-footer {
-    background: #000;
-    border-width: 2px;
+    --line: #000;
+    --rule: #000;
+    --text: #000;
+    --text-dim: #000;
+    --row-alt: #e6e6e6;
+    --header-grad: #000;
+    --accent: #3b0a85;
+    --danger: #a0001c;
 }
 
 html[data-contrast="high"] .banner { display: none; }
 
-html[data-contrast="high"] a:not(.btn):not(.brand):not(.tarp-row) {
+html[data-contrast="high"] .card,
+html[data-contrast="high"] .input,
+html[data-contrast="high"] .btn,
+html[data-contrast="high"] .chip,
+html[data-contrast="high"] .segmented span,
+html[data-contrast="high"] .spec,
+html[data-contrast="high"] .note,
+html[data-contrast="high"] .tarp-table td {
+    border-width: 2px;
+    border-color: #000;
+}
+
+html[data-contrast="high"] a:not(.btn) {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
-html[data-contrast="high"] .input,
-html[data-contrast="high"] .btn,
-html[data-contrast="high"] .segmented span,
-html[data-contrast="high"] .chip {
-    border-width: 2px;
-}
-
-html[data-contrast="high"] .btn--primary { color: #fff; }
-
-html[data-contrast="high"] :focus-visible {
-    outline-width: 3px;
-}
+html[data-contrast="high"] :focus-visible { outline-width: 4px; }
 
 /* ---------- Less movement ---------- */
 html[data-motion="reduce"] *,
@@ -108,12 +93,12 @@ html[data-motion="reduce"] *::after {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.9rem 0;
-    border-bottom: 1px solid var(--line);
+    padding: 0.9rem 1rem;
+    border-top: 1px solid var(--line);
     cursor: pointer;
 }
 
-.setting:last-child { border-bottom: none; }
+.setting:nth-of-type(even) { background: var(--row-alt); }
 
 .setting__text strong { display: block; }
 .setting__text span { color: var(--text-dim); font-size: 0.9rem; }
@@ -138,8 +123,8 @@ html[data-motion="reduce"] *::after {
     position: absolute;
     inset: 0;
     border-radius: 999px;
-    background: var(--bg-input);
-    border: 2px solid var(--line);
+    background: #cfcfcf;
+    border: 2px solid #8a8a8a;
     transition: background 0.15s;
     pointer-events: none;
 }
@@ -152,34 +137,25 @@ html[data-motion="reduce"] *::after {
     width: 1.5rem;
     height: 1.5rem;
     border-radius: 50%;
-    background: var(--text-dim);
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
     transform: translateY(-50%);
     transition: left 0.15s;
 }
 
 .switch input:checked + span {
-    background: var(--accent);
-    border-color: var(--accent-strong);
+    background: var(--yellow-grad);
+    border-color: var(--yellow-edge);
 }
 
-.switch input:checked + span::after {
-    left: calc(100% - 1.75rem);
-    background: #fff;
-}
+.switch input:checked + span::after { left: calc(100% - 1.75rem); }
 
 .switch input:focus-visible + span {
-    outline: 3px solid var(--accent-strong);
+    outline: 3px solid var(--accent);
     outline-offset: 2px;
 }
 
-.preview {
-    border: 2px dashed var(--line);
-    border-radius: var(--radius-sm);
-    padding: 1rem;
-    margin-top: 0.9rem;
-}
-
-/* One-time hint on admin pages pointing to the Display settings */
+/* One-time "Text too small?" tip on admin pages */
 .display-hint {
     display: flex;
     flex-wrap: wrap;
@@ -187,7 +163,7 @@ html[data-motion="reduce"] *::after {
     gap: 0.6rem;
 }
 
-.display-hint p { flex-basis: 100%; font-weight: 600; }
+.display-hint p { flex-basis: 100%; font-weight: 700; }
 
 /* Language picker: one option per row */
 .segmented--stack label { flex-basis: 100%; }
