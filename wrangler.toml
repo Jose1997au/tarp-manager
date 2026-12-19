@@ -9,13 +9,13 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "tarp-manager"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "3c8dd71e-bfe6-42b9-9824-a3c1b882eaf3"
 migrations_dir = "migrations"
 
 # Tarp photos (compressed JPEGs) live here.
 [[kv_namespaces]]
 binding = "PHOTOS"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "045616a6e2de454081c1f9a94245b15e"
 
 [vars]
 # Cloudflare Access settings (Zero Trust dashboard -> Access -> Applications).
