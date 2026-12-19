@@ -27,11 +27,7 @@ Cloudflare dashboard → **Zero Trust** (pick the Free plan if asked).
    - Policy: **Allow** → Include → **Emails** → your email, your dad's, your brother's.
 3. Copy the app's **Application Audience (AUD) Tag**, and your **team domain**
    (Settings → Team name and domain, like `something.cloudflareaccess.com`).
-4. Put both into `wrangler.toml` (edit it on GitHub):
-   ```toml
-   ACCESS_TEAM_DOMAIN = "something.cloudflareaccess.com"
-   ACCESS_AUD = "the-long-aud-tag"
-   ```
+4. Add both in the Worker's settings (step 5 below), not in the code.
 
 ## 4. Put the Worker on your domain
 
@@ -40,9 +36,13 @@ domain (or a subdomain like `tarps.yourdomain.com`). Access in step 3 must use t
 
 ## 5. Secrets
 
-Workers & Pages → tarp-manager → **Settings → Variables and Secrets → Add** (type: Secret):
-- `ADMIN_EMAILS`: the same three emails, comma-separated. **Required.**
-- `DISCORD_WEBHOOK_URL`: optional, pings Discord on every scan like the old version.
+Workers & Pages → tarp-manager → **Settings → Variables and Secrets → Add**:
+- `ACCESS_TEAM_DOMAIN` (Text): like `something.cloudflareaccess.com`. **Required.**
+- `ACCESS_AUD` (Text): the AUD tag from step 3. **Required.**
+- `ADMIN_EMAILS` (Secret): the same three emails, comma-separated. **Required.**
+- `DISCORD_WEBHOOK_URL` (Secret): optional, pings Discord on every scan like the old version.
+
+`wrangler.toml` has `keep_vars = true`, so deploys never wipe these.
 
 ## 6. Try it
 
