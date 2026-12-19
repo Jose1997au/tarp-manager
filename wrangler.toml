@@ -27,10 +27,13 @@ migrations_dir = "migrations"
 binding = "PHOTOS"
 id = "045616a6e2de454081c1f9a94245b15e"
 
-# Settings and secrets live in the Cloudflare dashboard, not in this file:
+# Not secret: these identify the Cloudflare Access login app (Zero Trust -> Access -> Applications).
+[vars]
+ACCESS_AUD = "6603502fc80e0f3953ae33fe19a61bca33b3b8510b09834a1abc64e793d44f0e"
+
+# Everything else lives in the Cloudflare dashboard, not in this file:
 #   Workers & Pages -> tarp-manager -> Settings -> Variables and Secrets
 #     ACCESS_TEAM_DOMAIN   - e.g. "yourteam.cloudflareaccess.com" (Zero Trust -> Settings)
-#     ACCESS_AUD           - the "Application Audience (AUD) Tag" of the Access app
 #     ADMIN_EMAILS         - secret. Comma-separated emails allowed into /admin.
 #                            Must match the emails in the Access policy.
 #     DISCORD_WEBHOOK_URL  - secret, optional. Posts to Discord on every NFC scan.
