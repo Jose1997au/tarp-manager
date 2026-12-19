@@ -14,14 +14,15 @@ import { setupNfcSection } from "./editor/nfc-section.js";
 import { setupPhotoSection } from "./editor/photo-section.js";
 import { setupNotesSection } from "./editor/notes-section.js";
 import { renderScanList } from "../../components/scan-list.js";
+import { t } from "../../lib/i18n.js";
 
 const editId = (queryParam("id") || "").toUpperCase();
 const likeId = (queryParam("like") || "").toUpperCase();
 
 async function setupCreate(allTarps) {
-    document.title = "Smart Scan | New tarp";
+    document.title = `Smart Scan | ${t("New tarp")}`;
     const template = likeId ? allTarps.find((t) => t.id === likeId) : null;
-    if (template) $("mode_label").textContent = `Copying details from ${template.id}`;
+    if (template) $("mode_label").textContent = t("Copying details from {id}", { id: template.id });
 
     setupDetailsForm({
         mode: "create",
@@ -39,13 +40,13 @@ async function setupEdit(allTarps) {
         tarp = await adminApi.getTarp(editId);
     } catch (err) {
         $("details_form").classList.add("hidden");
-        $("title").textContent = "Not found";
+        $("title").textContent = t("Not found");
         toastError(err.message);
         return;
     }
 
     document.title = `Smart Scan | ${tarp.id}`;
-    $("mode_label").textContent = "Editing tarp";
+    $("mode_label").textContent = t("Editing tarp");
     $("title").textContent = tarp.id;
     $("title").classList.add("mono");
     $("public_link").href = `/tarp?id=${encodeURIComponent(tarp.id)}`;
@@ -71,9 +72,9 @@ async function setupEdit(allTarps) {
 function setupDelete(tarp) {
     $("delete_btn").addEventListener("click", async () => {
         const ok = await confirmDialog({
-            title: `Delete tarp ${tarp.id}?`,
-            message: "Its details, notes and photo will be gone for good. This can't be undone.",
-            confirmLabel: "Delete tarp",
+            title: t("Delete tarp {id}?", { id: tarp.id }),
+            message: t("Its details, notes and photo will be gone for good. This can't be undone."),
+            confirmLabel: t("Delete tarp"),
             danger: true,
         });
         if (!ok) return;

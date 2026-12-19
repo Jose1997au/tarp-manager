@@ -3,6 +3,7 @@
 import { $ } from "../../../lib/dom.js";
 import { canWriteTags, tagUrl, writeTag } from "../../../lib/nfc.js";
 import { toast, toastError, toastSuccess } from "../../../lib/toast.js";
+import { t } from "../../../lib/i18n.js";
 
 export function setupNfcSection(tarpId) {
     const url = tagUrl(tarpId);
@@ -11,9 +12,9 @@ export function setupNfcSection(tarpId) {
     $("copy_link_btn").addEventListener("click", async () => {
         try {
             await navigator.clipboard.writeText(url);
-            toast("Link copied");
+            toast(t("Link copied"));
         } catch {
-            toastError("Couldn't copy. Press and hold the link to copy it.");
+            toastError(t("Couldn't copy. Press and hold the link to copy it."));
         }
     });
 
@@ -35,7 +36,7 @@ export function setupNfcSection(tarpId) {
         try {
             await writeTag(tarpId, { signal: controller.signal });
             navigator.vibrate?.(150);
-            toastSuccess(`Tag written for ${tarpId}. Scan it to test!`);
+            toastSuccess(t("Tag written for {id}. Scan it to test!", { id: tarpId }));
         } catch (err) {
             if (err.name !== "AbortError") toastError(err.message);
         } finally {

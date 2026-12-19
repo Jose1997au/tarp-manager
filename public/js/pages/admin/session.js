@@ -4,6 +4,8 @@
 import { $, el } from "../../lib/dom.js";
 import { adminApi } from "../../lib/api.js";
 import { hydrateIcons } from "../../lib/icons.js";
+import { currentLang, t } from "../../lib/i18n.js";
+import { savePrefs } from "../../lib/prefs.js";
 
 const HINT_KEY = "tarp-display-hint-dismissed";
 
@@ -30,18 +32,18 @@ function showGate(err) {
     const action = $("gate_action");
 
     if (err.status === 401) {
-        message.textContent = "You need to sign in to manage tarps.";
-        action.textContent = "Sign in";
+        message.textContent = t("You need to sign in to manage tarps.");
+        action.textContent = t("Sign in");
         action.href = window.location.href; // reloading sends you through the Cloudflare login
         action.classList.remove("hidden");
     } else if (err.status === 403) {
-        message.textContent = "This account isn't on the admin list. Sign out and use an admin email.";
-        action.textContent = "Sign out";
+        message.textContent = t("This account isn't on the admin list. Sign out and use an admin email.");
+        action.textContent = t("Sign out");
         action.href = "/cdn-cgi/access/logout";
         action.classList.remove("hidden");
     } else {
-        message.textContent = err.message || "Couldn't reach the server.";
-        action.textContent = "Try again";
+        message.textContent = err.message || t("Couldn't reach the server.");
+        action.textContent = t("Try again");
         action.href = window.location.href;
         action.classList.remove("hidden");
     }
@@ -59,9 +61,17 @@ function showDisplayHint() {
         hint.remove();
     };
     const hint = el("div", { class: "notice display-hint" }, [
-        el("p", {}, "Text too small or hard to read?"),
-        el("a", { class: "btn btn--primary btn--small", href: "/settings?from=admin", onclick: dismiss }, "Make it bigger"),
-        el("button", { type: "button", class: "btn btn--ghost btn--small", onclick: dismiss }, "No thanks"),
+        el("p", {}, t("Text too small or hard to read?")),
+        el("a", { class: "btn btn--primary btn--small", href: "/settings?from=admin", onclick: dismiss }, t("Make it bigger")),
+        currentLang() === "en"
+            ? el("button", {
+                type: "button",
+                class: "btn btn--small",
+                lang: "es",
+                onclick: () => { savePrefs({ lang: "es" }); dismiss(); window.location.reload(); },
+            }, "Español")
+            : null,
+        el("button", { type: "button", class: "btn btn--ghost btn--small", onclick: dismiss }, t("No thanks")),
     ]);
     $("page").prepend(hint);
 }

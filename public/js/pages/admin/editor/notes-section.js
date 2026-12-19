@@ -6,6 +6,7 @@ import { confirmDialog } from "../../../lib/dialog.js";
 import { formatDateTime, shortName } from "../../../lib/format.js";
 import { icon } from "../../../lib/icons.js";
 import { toastError } from "../../../lib/toast.js";
+import { t } from "../../../lib/i18n.js";
 
 export function setupNotesSection(tarp) {
     let notes = [...tarp.notes];
@@ -14,9 +15,9 @@ export function setupNotesSection(tarp) {
         const deleteBtn = el("button", {
             type: "button",
             class: "btn btn--ghost btn--small",
-            "aria-label": "Delete note",
+            "aria-label": t("Delete note"),
             onclick: () => removeNote(note),
-        }, [icon("trash"), "Delete"]);
+        }, [icon("trash"), t("Delete")]);
 
         const meta = [formatDateTime(note.created_at), shortName(note.author)].filter(Boolean).join(" · ");
         return el("li", { class: "note" }, [
@@ -28,14 +29,14 @@ export function setupNotesSection(tarp) {
     function render() {
         setChildren($("notes"), notes.length
             ? notes.map(noteItem)
-            : el("li", { class: "empty" }, "No notes yet."));
+            : el("li", { class: "empty" }, t("No notes yet.")));
     }
 
     async function removeNote(note) {
         const ok = await confirmDialog({
-            title: "Delete this note?",
+            title: t("Delete this note?"),
             message: note.body.length > 120 ? `${note.body.slice(0, 120)}…` : note.body,
-            confirmLabel: "Delete",
+            confirmLabel: t("Delete"),
             danger: true,
         });
         if (!ok) return;
@@ -54,7 +55,7 @@ export function setupNotesSection(tarp) {
         const body = textarea.value.trim();
         if (!body) return;
 
-        await withBusy($("add_note_btn"), "Adding…", async () => {
+        await withBusy($("add_note_btn"), t("Adding…"), async () => {
             try {
                 const note = await adminApi.addNote(tarp.id, body);
                 notes = [note, ...notes];

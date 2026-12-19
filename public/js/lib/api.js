@@ -1,6 +1,8 @@
 // Every call the frontend makes to the server goes through this file.
 // If an API route changes, this is the only frontend file to update.
 
+import { t } from "./i18n.js";
+
 export class ApiError extends Error {
     constructor(status, message) {
         super(message);
@@ -29,17 +31,17 @@ async function request(path, { method = "GET", body, headers = {}, raw = false }
     try {
         res = await fetch(path, init);
     } catch {
-        throw new ApiError(0, "No connection. Check your internet and try again.");
+        throw new ApiError(0, t("No connection. Check your internet and try again."));
     }
 
     if (res.type === "opaqueredirect" || res.status === 0) {
-        throw new ApiError(401, "Please sign in.");
+        throw new ApiError(401, t("Please sign in."));
     }
 
     if (raw) return res;
 
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new ApiError(res.status, data.error || `Request failed (${res.status}).`);
+    if (!res.ok) throw new ApiError(res.status, t(data.error || `Request failed (${res.status}).`));
     return data;
 }
 

@@ -2,10 +2,11 @@
 
 import { el, setChildren } from "../lib/dom.js";
 import { formatDateTime, formatPlace, timeAgo } from "../lib/format.js";
+import { t } from "../lib/i18n.js";
 
 export function renderScanList(listEl, scans, { showTarp = false } = {}) {
     if (!scans.length) {
-        setChildren(listEl, el("li", { class: "empty" }, "No scans yet."));
+        setChildren(listEl, el("li", { class: "empty" }, t("No scans yet.")));
         return;
     }
     setChildren(listEl, scans.map((scan) =>

@@ -9,6 +9,9 @@
         if (saved.bold) root.dataset.bold = "on";
         if (saved.contrast) root.dataset.contrast = "high";
         if (saved.reduceMotion) root.dataset.motion = "reduce";
+        var phone = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+        var spanish = saved.lang === "es" || (saved.lang !== "en" && phone.toLowerCase().indexOf("es") === 0);
+        root.lang = spanish ? "es-MX" : "en";
     } catch (e) {
         /* settings are optional */
     }

@@ -5,13 +5,14 @@ import { adminApi } from "../../lib/api.js";
 import { toastError } from "../../lib/toast.js";
 import { startAdminPage } from "./session.js";
 import { renderScanList } from "../../components/scan-list.js";
+import { t } from "../../lib/i18n.js";
 
 async function main() {
     await startAdminPage();
 
     const tarp = (queryParam("tarp") || "").toUpperCase() || null;
     if (tarp) {
-        $("scan_subtitle").textContent = `Scans of tarp ${tarp}`;
+        $("scan_subtitle").textContent = t("Scans of tarp {id}", { id: tarp });
         $("clear_filter").classList.remove("hidden");
     }
 

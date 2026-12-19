@@ -6,6 +6,7 @@ import { timeAgo } from "../../lib/format.js";
 import { icon } from "../../lib/icons.js";
 import { toastError } from "../../lib/toast.js";
 import { startAdminPage } from "./session.js";
+import { t, tSize, tv } from "../../lib/i18n.js";
 
 const state = {
     tarps: [],
@@ -16,7 +17,7 @@ const state = {
 function matches(tarp) {
     if (state.type && tarp.type !== state.type) return false;
     if (!state.query) return true;
-    const haystack = [tarp.id, tarp.size, tarp.type, tarp.color, tarp.weight].join(" ").toLowerCase();
+    const haystack = [tarp.id, tarp.size, tarp.type, tarp.color, tarp.weight, tv(tarp.type), tv(tarp.color), tv(tarp.weight)].join(" ").toLowerCase();
     // every word typed must appear somewhere, so "20 white top" works
     return state.query.toLowerCase().split(/\s+/).every((word) => haystack.includes(word));
 }
@@ -26,7 +27,7 @@ function tarpRow(tarp) {
         ? el("img", { class: "tarp-row__thumb", src: tarp.photo_url, alt: "", loading: "lazy" })
         : el("div", { class: "tarp-row__thumb", "aria-hidden": "true" }, tarp.id.split("-")[0].slice(0, 4));
 
-    const details = [tarp.size, tarp.type, tarp.color, tarp.weight].filter(Boolean).join(" · ") || "No details yet";
+    const details = [tSize(tarp.size), tv(tarp.type), tv(tarp.color), tv(tarp.weight)].filter(Boolean).join(" · ") || t("No details yet");
 
     const meta = [];
     if (tarp.note_count) meta.push(el("span", {}, [icon("note"), String(tarp.note_count)]));
@@ -38,7 +39,7 @@ function tarpRow(tarp) {
             el("div", { class: "tarp-row__id mono" }, tarp.id),
             el("div", { class: "tarp-row__details" }, details),
             tarp.last_scanned_at
-                ? el("div", { class: "tarp-row__details" }, `Scanned ${timeAgo(tarp.last_scanned_at)}`)
+                ? el("div", { class: "tarp-row__details" }, t("Scanned {when}", { when: timeAgo(tarp.last_scanned_at) }))
                 : null,
         ]),
         el("div", { class: "tarp-row__meta" }, meta),
@@ -50,18 +51,18 @@ function renderList() {
     const total = state.tarps.length;
 
     $("tarp_count").textContent = visible.length === total
-        ? `${total} registered`
-        : `Showing ${visible.length} of ${total}`;
+        ? (total === 1 ? t("1 registered") : t("{n} registered", { n: total }))
+        : t("Showing {shown} of {total}", { shown: visible.length, total });
 
     if (!total) {
         setChildren($("tarp_list"), el("li", { class: "card empty" }, [
-            el("p", {}, "No tarps yet."),
-            el("p", { class: "small" }, "Tap \u201cAdd tarp\u201d to register the first one."),
+            el("p", {}, t("No tarps yet.")),
+            el("p", { class: "small" }, t("Tap “Add tarp” to register the first one.")),
         ]));
         return;
     }
     if (!visible.length) {
-        setChildren($("tarp_list"), el("li", { class: "card empty" }, "No tarps match your search."));
+        setChildren($("tarp_list"), el("li", { class: "card empty" }, t("No tarps match your search.")));
         return;
     }
     setChildren($("tarp_list"), visible.map(tarpRow));
@@ -82,7 +83,7 @@ function renderTypeFilters() {
             renderTypeFilters();
             renderList();
         },
-    }, label);
+    }, label === "All" ? t("All") : tv(label));
 
     setChildren($("type_filters"), [chip("All", null), ...types.map((t) => chip(t, t))]);
 }
@@ -103,7 +104,7 @@ async function main() {
         renderList();
     } catch (err) {
         toastError(err.message);
-        setChildren($("tarp_list"), el("li", { class: "card empty" }, "Couldn\u2019t load tarps. Try reloading the page."));
+        setChildren($("tarp_list"), el("li", { class: "card empty" }, t("Couldn’t load tarps. Try reloading the page.")));
     }
 }
 

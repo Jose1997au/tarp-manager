@@ -2,8 +2,9 @@
 //   if (await confirmDialog({ title: "Delete tarp?", message: "...", confirmLabel: "Delete", danger: true })) { ... }
 
 import { el } from "./dom.js";
+import { t } from "./i18n.js";
 
-export function confirmDialog({ title, message, confirmLabel = "OK", cancelLabel = "Cancel", danger = false }) {
+export function confirmDialog({ title, message, confirmLabel = t("OK"), cancelLabel = t("Cancel"), danger = false }) {
     return new Promise((resolve) => {
         const confirmBtn = el("button", { type: "button", class: `btn ${danger ? "btn--danger" : "btn--primary"}` }, confirmLabel);
         const cancelBtn = el("button", { type: "button", class: "btn" }, cancelLabel);

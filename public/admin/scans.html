@@ -27,23 +27,23 @@
     <main>
         <!-- Shown until we know who is signed in -->
         <section id="gate" class="card gate">
-            <p id="gate_message" class="muted">Checking sign-in…</p>
-            <a id="gate_action" class="btn btn--primary hidden" href="/admin/">Sign in</a>
+            <p id="gate_message" class="muted" data-i18n>Checking sign-in…</p>
+            <a id="gate_action" class="btn btn--primary hidden" href="/admin/" data-i18n>Sign in</a>
         </section>
 
         <div id="page" class="stack hidden">
             <div class="page-title">
                 <div>
-                    <h1>Scan history</h1>
-                    <p id="scan_subtitle">Most recent NFC scans</p>
+                    <h1 data-i18n>Scan history</h1>
+                    <p id="scan_subtitle" data-i18n>Most recent NFC scans</p>
                 </div>
-                <a class="btn btn--small hidden" id="clear_filter" href="/admin/scans">Show all tarps</a>
+                <a class="btn btn--small hidden" id="clear_filter" href="/admin/scans" data-i18n>Show all tarps</a>
             </div>
 
             <section class="card">
                 <ul class="scan-list" id="scans"></ul>
             </section>
-            <p class="small muted">Only the city is recorded for each scan. Scans older than a year are removed automatically.</p>
+            <p class="small muted" data-i18n>Only the city is recorded for each scan. Scans older than a year are removed automatically.</p>
         </div>
     </main>
 </body>

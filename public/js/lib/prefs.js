@@ -12,6 +12,7 @@ export const DEFAULTS = {
     contrast: false,      // high contrast
     reduceMotion: false,
     longMessages: false,  // pop-up messages stay on screen longer
+    lang: "auto",         // "auto" (follow the phone) | "en" | "es"
 };
 
 export const TEXT_SIZES = [

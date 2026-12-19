@@ -1,10 +1,12 @@
 // Shrink phone photos before uploading (a 4 MB camera photo becomes ~150 KB).
 
+import { t } from "./i18n.js";
+
 const MAX_SIDE = 1280;           // pixels on the longest side
 const TARGET_BYTES = 350_000;    // keep well under the server's 1.5 MB limit
 
 export async function compressPhoto(file) {
-    if (!file.type.startsWith("image/")) throw new Error("That file isn't an image.");
+    if (!file.type.startsWith("image/")) throw new Error(t("That file isn't an image."));
 
     const bitmap = await loadBitmap(file);
     const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
@@ -32,13 +34,13 @@ async function loadBitmap(file) {
     return new Promise((resolve, reject) => {
         const img = new Image();
         img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error("Couldn't read that image."));
+        img.onerror = () => reject(new Error(t("Couldn't read that image.")));
         img.src = URL.createObjectURL(file);
     });
 }
 
 function toBlob(canvas, quality) {
     return new Promise((resolve, reject) => {
-        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Couldn't process the image."))), "image/jpeg", quality);
+        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error(t("Couldn't process the image.")))), "image/jpeg", quality);
     });
 }

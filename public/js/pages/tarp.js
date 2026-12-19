@@ -4,6 +4,7 @@ import { $, el, queryParam, setChildren } from "../lib/dom.js";
 import { publicApi, isSignedInAdmin } from "../lib/api.js";
 import { formatDateTime, orDash } from "../lib/format.js";
 import { hydrateIcons } from "../lib/icons.js";
+import { t, tSize, tv } from "../lib/i18n.js";
 
 const tarpId = (queryParam("id") || "").trim().toUpperCase();
 
@@ -15,7 +16,7 @@ function showError(message) {
 
 function renderNotes(notes) {
     if (!notes.length) {
-        setChildren($("notes"), el("li", { class: "empty" }, "No notes for this tarp."));
+        setChildren($("notes"), el("li", { class: "empty" }, t("No notes for this tarp.")));
         return;
     }
     setChildren($("notes"), notes.map((note) =>
@@ -29,10 +30,10 @@ function renderNotes(notes) {
 function render(tarp) {
     document.title = `Smart Scan | ${tarp.id}`;
     $("tarp_id").textContent = tarp.id;
-    $("size").textContent = orDash(tarp.size);
-    $("type").textContent = orDash(tarp.type);
-    $("color").textContent = orDash(tarp.color);
-    $("weight").textContent = orDash(tarp.weight);
+    $("size").textContent = orDash(tSize(tarp.size));
+    $("type").textContent = orDash(tv(tarp.type));
+    $("color").textContent = orDash(tv(tarp.color));
+    $("weight").textContent = orDash(tv(tarp.weight));
 
     if (tarp.photo_url) {
         $("tarp_photo").src = tarp.photo_url;
@@ -40,7 +41,7 @@ function render(tarp) {
     }
 
     renderNotes(tarp.notes);
-    $("updated").textContent = `Last updated ${formatDateTime(tarp.updated_at)}`;
+    $("updated").textContent = t("Last updated {date}", { date: formatDateTime(tarp.updated_at) });
 
     $("loading").classList.add("hidden");
     $("content").classList.remove("hidden");
@@ -56,13 +57,13 @@ async function showEditButtonForAdmins() {
 
 async function main() {
     hydrateIcons();
-    if (!tarpId) return showError("This link is missing a tarp ID.");
+    if (!tarpId) return showError(t("This link is missing a tarp ID."));
 
     try {
         render(await publicApi.getTarp(tarpId));
         showEditButtonForAdmins();
     } catch (err) {
-        showError(err.status === 404 ? `There's no tarp with ID ${tarpId}.` : err.message);
+        showError(err.status === 404 ? t("There's no tarp with ID {id}.", { id: tarpId }) : err.message);
     }
 }
 

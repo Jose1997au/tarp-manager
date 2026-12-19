@@ -3,8 +3,25 @@
 import { $, el, queryParam, setChildren } from "../lib/dom.js";
 import { TEXT_SIZES, loadPrefs, resetPrefs, savePrefs } from "../lib/prefs.js";
 import { toast } from "../lib/toast.js";
+import { LANGUAGES, t } from "../lib/i18n.js";
 
 const SWITCHES = ["bold", "contrast", "reduceMotion", "longMessages"];
+
+function renderLanguages(current) {
+    setChildren($("language"), LANGUAGES.map(({ value, label }) =>
+        el("label", {}, [
+            el("input", {
+                type: "radio",
+                name: "language",
+                value,
+                checked: value === current,
+                // Reload so every piece of text (header included) switches language.
+                onchange: () => { savePrefs({ lang: value }); window.location.reload(); },
+            }),
+            el("span", {}, value === "auto" ? t(label) : label),
+        ])
+    ));
+}
 
 function renderTextSizes(current) {
     setChildren($("text_size"), TEXT_SIZES.map(({ value, label }) =>
@@ -16,15 +33,16 @@ function renderTextSizes(current) {
                 checked: value === current,
                 onchange: () => {
                     savePrefs({ textSize: value });
-                    toast(`Text size: ${label}`);
+                    toast(t("Text size: {size}", { size: t(label) }));
                 },
             }),
-            el("span", {}, label),
+            el("span", {}, t(label)),
         ])
     ));
 }
 
 function render(prefs) {
+    renderLanguages(prefs.lang);
     renderTextSizes(prefs.textSize);
     for (const key of SWITCHES) $(key).checked = Boolean(prefs[key]);
 }
@@ -36,13 +54,15 @@ function main() {
     for (const key of SWITCHES) {
         $(key).addEventListener("change", (e) => {
             savePrefs({ [key]: e.target.checked });
-            toast("Saved");
+            toast(t("Saved"));
         });
     }
 
     $("reset_btn").addEventListener("click", () => {
+        const hadLanguage = loadPrefs().lang !== "auto";
         render(resetPrefs());
-        toast("Back to normal");
+        if (hadLanguage) window.location.reload();
+        else toast(t("Back to normal"));
     });
 
     render(loadPrefs());

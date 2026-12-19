@@ -188,3 +188,6 @@ html[data-motion="reduce"] *::after {
 }
 
 .display-hint p { flex-basis: 100%; font-weight: 600; }
+
+/* Language picker: one option per row */
+.segmented--stack label { flex-basis: 100%; }

@@ -6,6 +6,10 @@
 //   <site-footer></site-footer>
 
 import { el } from "../lib/dom.js";
+import { t, translatePage } from "../lib/i18n.js";
+
+// Translate the static text on every page before anything else runs (see lib/i18n.js).
+translatePage();
 
 const PUBLIC_LINKS = [
     { href: "/", label: "Home" },
@@ -32,15 +36,15 @@ class SiteHeader extends HTMLElement {
         const admin = this.hasAttribute("admin") || fromAdmin;
         const links = admin ? ADMIN_LINKS : PUBLIC_LINKS;
 
-        const nav = el("nav", { class: "site-nav", "aria-label": "Main" },
-            links.map((l) => el("a", { href: l.href, id: l.id, "aria-current": isCurrent(l.href) ? "page" : null }, l.label))
+        const nav = el("nav", { class: "site-nav", "aria-label": t("Main") },
+            links.map((l) => el("a", { href: l.href, id: l.id, "aria-current": isCurrent(l.href) ? "page" : null }, t(l.label)))
         );
 
         const brand = el("a", { class: "brand", href: admin ? "/admin/" : "/" }, [
             el("img", { src: "/images/assets/EarthVector.png", alt: "", width: 32, height: 32 }),
             el("span", { class: "brand__name" }, [
                 "Smart Scan",
-                el("span", { class: "brand__sub" }, admin ? "Admin" : "Tarp Manager"),
+                el("span", { class: "brand__sub" }, t(admin ? "Admin" : "Tarp Manager")),
             ]),
         ]);
 
@@ -51,7 +55,7 @@ class SiteHeader extends HTMLElement {
 
 class SiteFooter extends HTMLElement {
     connectedCallback() {
-        this.replaceWith(el("footer", { class: "site-footer" }, `© ${new Date().getFullYear()} Smart Scan. All rights reserved.`));
+        this.replaceWith(el("footer", { class: "site-footer" }, t("© {year} Smart Scan. All rights reserved.", { year: new Date().getFullYear() })));
     }
 }
 

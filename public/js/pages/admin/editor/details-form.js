@@ -4,6 +4,7 @@
 import { $, el, setChildren, withBusy } from "../../../lib/dom.js";
 import { adminApi } from "../../../lib/api.js";
 import { toastError, toastSuccess } from "../../../lib/toast.js";
+import { fromDisplay, t, tv } from "../../../lib/i18n.js";
 
 const DEFAULT_TYPES = ["Top", "Back Wall", "Side Wall", "Window Wall", "Valance"];
 const DEFAULT_COLORS = ["White", "Clear", "Black", "Blue", "Red"];
@@ -23,8 +24,8 @@ function readForm() {
     return {
         width_ft: fields.width().value === "" ? null : Number(fields.width().value),
         length_ft: fields.length().value === "" ? null : Number(fields.length().value),
-        type: fields.type().value.trim(),
-        color: fields.color().value.trim(),
+        type: fromDisplay(fields.type().value),
+        color: fromDisplay(fields.color().value),
         weight: weight ? weight.value : "",
     };
 }
@@ -32,8 +33,8 @@ function readForm() {
 function fillForm(tarp) {
     fields.width().value = tarp.width_ft ?? "";
     fields.length().value = tarp.length_ft ?? "";
-    fields.type().value = tarp.type ?? "";
-    fields.color().value = tarp.color ?? "";
+    fields.type().value = tv(tarp.type) ?? "";
+    fields.color().value = tv(tarp.color) ?? "";
     for (const radio of document.querySelectorAll('input[name="weight"]')) {
         radio.checked = radio.value === tarp.weight;
     }
@@ -43,8 +44,8 @@ function fillSuggestions(allTarps) {
     const unique = (values) => [...new Set(values.filter(Boolean))].sort();
     const types = unique([...DEFAULT_TYPES, ...allTarps.map((t) => t.type)]);
     const colors = unique([...DEFAULT_COLORS, ...allTarps.map((t) => t.color)]);
-    setChildren($("type_options"), types.map((v) => el("option", { value: v })));
-    setChildren($("color_options"), colors.map((v) => el("option", { value: v })));
+    setChildren($("type_options"), [...new Set(types.map(tv))].map((v) => el("option", { value: v })));
+    setChildren($("color_options"), [...new Set(colors.map(tv))].map((v) => el("option", { value: v })));
 }
 
 /** Buttons like "10 × 20" for sizes already in use (or common defaults). */
@@ -99,9 +100,9 @@ export function setupDetailsForm({ mode, tarp, allTarps, onCreated, onUpdated })
     } else {
         idInput.value = tarp.id;
         idInput.readOnly = true;
-        $("id_hint").textContent = "The ID is written on the NFC tag, so it can't be changed. Delete and re-add the tarp if it's wrong.";
+        $("id_hint").textContent = t("The ID is written on the NFC tag, so it can't be changed. Delete and re-add the tarp if it's wrong.");
         $("first_note_field").classList.add("hidden");
-        saveBtn.textContent = "Save changes";
+        saveBtn.textContent = t("Save changes");
     }
 
     fillQuickSizes(allTarps, (w, l) => {
@@ -131,11 +132,11 @@ export function setupDetailsForm({ mode, tarp, allTarps, onCreated, onUpdated })
         const data = readForm();
 
         if ((data.width_ft === null) !== (data.length_ft === null)) {
-            toastError("Enter both width and length, or leave both empty.");
+            toastError(t("Enter both width and length, or leave both empty."));
             return;
         }
 
-        await withBusy(saveBtn, "Saving…", async () => {
+        await withBusy(saveBtn, t("Saving…"), async () => {
             try {
                 if (mode === "create") {
                     const created = await adminApi.createTarp({
@@ -147,7 +148,7 @@ export function setupDetailsForm({ mode, tarp, allTarps, onCreated, onUpdated })
                 } else {
                     const updated = await adminApi.updateTarp(tarp.id, data);
                     savedSnapshot = snapshot();
-                    toastSuccess("Saved");
+                    toastSuccess(t("Saved"));
                     onUpdated?.(updated);
                 }
             } catch (err) {
