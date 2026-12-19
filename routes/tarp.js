@@ -1,5 +1,5 @@
 // Backwards compatibility with the original app's tag format: /tarp?id=1020-A1&scan
-// New tags use /t/1020-A1 instead (see functions/t/[id].js). Either way the scan is logged
+// New tags use /t/1020-A1 instead (see routes/t/[id].js). Either way the scan is logged
 // and the normal tarp page (public/tarp.html) is shown.
 
 import { TARP_ID_PATTERN } from "../server/lib/validate.js";

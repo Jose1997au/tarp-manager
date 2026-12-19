@@ -1,9 +1,17 @@
-# Cloudflare Pages config for Tarp Manager.
+# Cloudflare Worker config for Tarp Manager.
 # See docs/SETUP.md for how to create the database / KV namespace and fill in the IDs.
 
 name = "tarp-manager"
+main = "src/worker.js"
 compatibility_date = "2025-12-01"
-pages_build_output_dir = "public"
+
+# Everything in public/ is served as-is (about.html is reachable as /about).
+# Only these paths run the code in src/worker.js first.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*", "/t/*", "/tarp"]
 
 # Tarps, notes and scan logs live here.
 [[d1_databases]]
@@ -24,7 +32,7 @@ ACCESS_TEAM_DOMAIN = "REPLACE_WITH_TEAM.cloudflareaccess.com"
 # "Application Audience (AUD) Tag" from the Access application's overview page.
 ACCESS_AUD = "REPLACE_WITH_ACCESS_AUD_TAG"
 
-# Secrets (set with `npx wrangler pages secret put NAME` or in the dashboard; never commit them,
+# Secrets (set with `npx wrangler secret put NAME` or in the dashboard; never commit them,
 # this repo is public):
 #   ADMIN_EMAILS         - required. Comma-separated emails allowed into /admin, e.g.
 #                          "you@gmail.com,dad@gmail.com,brother@gmail.com".

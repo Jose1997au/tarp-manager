@@ -1,100 +1,63 @@
 # Setting it up on Cloudflare
 
-About 20 minutes, once. Everything here is on Cloudflare's free plans.
-You need: the Cloudflare account your domain is on, and Node.js installed.
+Everything here is on Cloudflare's free plans, and every step can be done from a phone.
 
-## 1. Log in to Cloudflare from the terminal
+The site runs as a **Cloudflare Worker** connected to this GitHub repo: every push to the
+production branch (`main`) builds and deploys automatically with `npx wrangler deploy`.
 
-```bash
-npm install
-npx wrangler login
-```
+## 1. Database and photo storage ✅ (done)
 
-## 2. Create the database and photo storage
+- D1 database `tarp-manager` and KV namespace `PHOTOS` are created; their IDs are in `wrangler.toml`.
+- Tables are created. If you ever need to rebuild them, paste the SQL from `migrations/` into the
+  D1 **Console** (remove the `--` comment lines first if pasting on a phone).
 
-```bash
-npx wrangler d1 create tarp-manager
-npx wrangler kv namespace create PHOTOS
-```
+## 2. Connect the Worker to the repo ✅ (done)
 
-Each command prints an ID. Paste them into `wrangler.toml`:
-- `database_id = "..."` under `[[d1_databases]]`
-- `id = "..."` under `[[kv_namespaces]]`
+Workers & Pages → **tarp-manager** (a Worker, connected to GitHub, deploy command `npx wrangler deploy`).
+All other settings come from `wrangler.toml`, so there's nothing else to fill in.
 
-These IDs aren't secrets; it's fine for them to be in the public repo.
+## 3. Turn on the admin login (Cloudflare Access)
 
-Then create the tables (this also adds the 3 tarps from the old `data.json`):
-
-```bash
-npm run db:migrate:remote
-```
-
-## 3. Point the Pages project at the new folder layout
-
-Cloudflare dashboard → **Workers & Pages** → your tarp-manager project → **Settings → Build**:
-- Build command: *(leave empty)*
-- Build output directory: `public`
-
-Because the repo now has a `wrangler.toml`, Cloudflare reads the database/KV bindings from it.
-The dashboard's binding settings will show as managed by the file. That's expected.
-
-## 4. Turn on the admin login (Cloudflare Access)
-
-Cloudflare dashboard → **Zero Trust** (pick the Free plan if it asks; no card needed for
-under 50 users).
+Cloudflare dashboard → **Zero Trust** (pick the Free plan if asked).
 
 1. **Settings → Authentication → Login methods → Add new → One-time PIN.**
 2. **Access → Applications → Add an application → Self-hosted.**
-   - Application name: `Tarp admin`
-   - Session duration: `1 month` (so your dad isn't asked for a code every day)
-   - Add **two** destinations (public hostnames), both on your domain:
-     - path `admin`
-     - path `api/admin`
-   - Policy: **Allow**, Include → **Emails** → your email, your dad's, your brother's.
-3. Open the application's overview page and copy the **Application Audience (AUD) Tag**.
-4. Your **team domain** is under **Settings → Team name and domain**
-   (looks like `something.cloudflareaccess.com`).
+   - Name: `Tarp admin` · Session duration: `1 month`
+   - Add **two** destinations on your domain: path `admin` and path `api/admin`
+   - Policy: **Allow** → Include → **Emails** → your email, your dad's, your brother's.
+3. Copy the app's **Application Audience (AUD) Tag**, and your **team domain**
+   (Settings → Team name and domain, like `something.cloudflareaccess.com`).
+4. Put both into `wrangler.toml` (edit it on GitHub):
+   ```toml
+   ACCESS_TEAM_DOMAIN = "something.cloudflareaccess.com"
+   ACCESS_AUD = "the-long-aud-tag"
+   ```
 
-Put both into `wrangler.toml`:
+## 4. Put the Worker on your domain
 
-```toml
-ACCESS_TEAM_DOMAIN = "something.cloudflareaccess.com"
-ACCESS_AUD = "the-long-aud-tag"
-```
+Workers & Pages → tarp-manager → **Settings → Domains & Routes → Add → Custom domain** → your
+domain (or a subdomain like `tarps.yourdomain.com`). Access in step 3 must use this same hostname.
 
-## 5. Set the secrets
+## 5. Secrets
 
-Same three emails as the Access policy, comma-separated:
+Workers & Pages → tarp-manager → **Settings → Variables and Secrets → Add** (type: Secret):
+- `ADMIN_EMAILS`: the same three emails, comma-separated. **Required.**
+- `DISCORD_WEBHOOK_URL`: optional, pings Discord on every scan like the old version.
 
-```bash
-npx wrangler pages secret put ADMIN_EMAILS
-# optional, keeps the Discord ping from the old version:
-npx wrangler pages secret put DISCORD_WEBHOOK_URL
-```
+## 6. Try it
 
-(Both can also be set in the dashboard under **Settings → Variables and Secrets**.)
-
-## 6. Deploy
-
-Push to the branch your Pages project deploys from, or run `npm run deploy`.
-
-## 7. Try it
-
-1. Go to `https://yourdomain/admin` → enter your email → enter the 6-digit code.
-2. Add a test tarp, tap **Write to NFC tag** on an Android phone, hold a tag to the back.
-3. Scan the tag with any phone. The tarp page should open.
+1. `https://yourdomain/admin` → enter your email → enter the 6-digit code.
+2. Add a test tarp → **Write to NFC tag** (Chrome on Android) → hold a tag to the phone.
+3. Scan it with any phone. The tarp page should open.
 
 ## Good to know
 
-- **The `*.pages.dev` address isn't behind the login screen**, only your custom domain is.
-  That's still safe: the API checks the login token itself, so `/admin` on pages.dev
-  just says "Please sign in" and can't change anything. Use your own domain for admin.
-- **Tags:** NTAG213 or NTAG215 work. The link (`https://yourdomain/t/1020-A1`) easily
-  fits. Most tag apps can also *lock* a tag permanently read-only. Only do that once
-  you're sure the domain won't change, because a locked tag can't be rewritten.
-- **Old-style tags** (`/tarp?id=…&scan`) keep working, so nothing written already breaks.
-- **Free-plan limits** are far beyond what a tarp business needs (D1: 5M reads / 100k
-  writes per day; KV: 1 GB of photos; Access: 50 users).
-- **Adding a new admin later:** add their email in the Access policy *and* to `ADMIN_EMAILS`.
-- **Backups:** `npx wrangler d1 export tarp-manager --remote --output backup.sql`.
-  D1 also keeps 7 days of point-in-time history on the free plan.
+- **The `*.workers.dev` address isn't behind the login screen**, only your domain is. Still safe:
+  the API checks the login token itself, so admin there just says "Please sign in".
+- **Tags:** NTAG213 or NTAG215. Don't *lock* tags until you're sure the domain won't change.
+- **Old-style tags** (`/tarp?id=…&scan`) keep working.
+- **Adding an admin later:** add them to the Access policy *and* to `ADMIN_EMAILS`.
+- **Backups (computer):** `npx wrangler d1 export tarp-manager --remote --output backup.sql`.
+  D1 also keeps 7 days of point-in-time history.
+- **From a computer instead:** `npm install`, `npx wrangler login`, then `npm run deploy`,
+  `npm run db:migrate:remote`, `npx wrangler secret put ADMIN_EMAILS`.

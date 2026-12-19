@@ -1,22 +1,23 @@
 # How the code fits together
 
 No build step, no framework. The browser loads plain HTML, CSS and ES modules from `public/`.
-Cloudflare runs the files in `functions/` for any URL they match.
+Cloudflare serves those files directly. Only `/api/*`, `/t/*` and `/tarp` go through the Worker
+(`src/worker.js`), which looks the path up in its `ROUTES` list and calls the matching file in `routes/`.
 
 ## A request, end to end
 
 **Someone scans a tag** → `GET /t/1020-A1`
-1. `functions/t/[id].js` calls `server/lib/scan.js` → saves a row in `scans` (and pings
+1. `routes/t/[id].js` calls `server/lib/scan.js` → saves a row in `scans` (and pings
    Discord if `DISCORD_WEBHOOK_URL` is set).
 2. Redirects to `/tarp?id=1020-A1` → `public/tarp.html` + `public/js/pages/tarp.js`.
 3. That script calls `publicApi.getTarp()` in `public/js/lib/api.js` → `GET /api/tarps/1020-A1`
-   → `functions/api/tarps/[id]/index.js` → `server/db/tarps.js` + `server/db/notes.js`.
+   → `routes/api/tarps/[id]/index.js` → `server/db/tarps.js` + `server/db/notes.js`.
 
 **An admin saves a change** → `PATCH /api/admin/tarps/1020-A1`
 1. Cloudflare Access checks the login before the request reaches us.
-2. `functions/api/_middleware.js` makes sure the DB is connected and turns errors into
+2. `routes/api/_middleware.js` makes sure the DB is connected and turns errors into
    `{ "error": "message" }`.
-3. `functions/api/admin/_middleware.js` → `server/auth/access.js` verifies the login token
+3. `routes/api/admin/_middleware.js` → `server/auth/access.js` verifies the login token
    and the email list. Sets `context.data.admin.email`.
 4. The route validates input (`server/lib/validate.js`), runs SQL (`server/db/*`), and shapes
    the response (`server/lib/serialize.js`).
@@ -31,7 +32,7 @@ Cloudflare runs the files in `functions/` for any URL they match.
 | Change the dropdown suggestions (types, colors, sizes) | top of `js/pages/admin/editor/details-form.js` |
 | Change how IDs are generated | `suggestNextId` in `server/db/tarps.js` |
 | Change what the public can see | `publicTarp` in `server/lib/serialize.js` |
-| Add an API call | route file in `functions/api/…` + one line in `public/js/lib/api.js` |
+| Add an API call | route file in `routes/api/…` + one line in `ROUTES` in `src/worker.js` + one line in `public/js/lib/api.js` |
 | Make notes private (admins only) | `publicTarp` in `server/lib/serialize.js` (stop sending `notes`) |
 
 ## Data

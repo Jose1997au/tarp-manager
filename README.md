@@ -4,7 +4,7 @@ Every tarp has a weatherproof NFC tag sewn in. Anyone who taps the tag with a ph
 tarp's size, type, color, weight, photo and notes in the browser, with no app needed.
 Family admins sign in at `/admin` to add, edit and remove tarps and to write new NFC tags.
 
-Runs entirely on Cloudflare's free tier: Pages (website + API), D1 (database), KV (photos),
+Runs entirely on Cloudflare's free tier: a Worker (website + API), D1 (database), KV (photos),
 and Access (admin login with emailed one-time codes).
 
 **First time deploying?** Follow [docs/SETUP.md](docs/SETUP.md).
@@ -47,7 +47,8 @@ public/                 Everything the browser downloads (static files)
   js/components/        Shared header/footer, scan list
   js/pages/             One script per page; the tarp editor is split per card in admin/editor/
 
-functions/              URL routes (Cloudflare Pages Functions). Kept thin.
+src/worker.js           Entry point: matches the URL and calls a handler in routes/
+routes/                 One file per URL. Kept thin.
   t/[id].js             Short tag link: logs the scan, redirects to /tarp?id=…
   tarp.js               Old tag format (/tarp?id=…&scan) still works
   api/tarps/…           Public API
