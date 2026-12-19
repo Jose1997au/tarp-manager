@@ -67,3 +67,14 @@ test("DEV_ADMIN_EMAIL only works on localhost", async () => {
     assert.equal((await requireAdmin(req(null, "localhost:8788"), devEnv)).email, "dev@example.com");
     await assert.rejects(requireAdmin(req(null, "tarps.example.com"), devEnv), { status: 401 });
 });
+
+test("ADMIN_EMAILS accepts quotes, spaces, semicolons and new lines", async () => {
+    const messy = { ...env, ADMIN_EMAILS: ' "Dad@Example.com" ;\n zgoat@example.com ' };
+    assert.equal((await requireAdmin(req(await makeToken({ email: "dad@example.com" })), messy)).email, "dad@example.com");
+});
+
+test("the 403 message names the signed-in email; empty list -> 503", async () => {
+    await assert.rejects(requireAdmin(req(await makeToken({ email: "stranger@example.com" })), env),
+        { status: 403, message: "stranger@example.com isn't on the admin list." });
+    await assert.rejects(requireAdmin(req(await makeToken({ email: "dad@example.com" })), { ...env, ADMIN_EMAILS: "" }), { status: 503 });
+});

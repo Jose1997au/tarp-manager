@@ -37,7 +37,7 @@ function showGate(err) {
         action.href = window.location.href; // reloading sends you through the Cloudflare login
         action.classList.remove("hidden");
     } else if (err.status === 403) {
-        message.textContent = t("This account isn't on the admin list. Sign out and use an admin email.");
+        message.textContent = `${err.message} ${t("Sign out and use an admin email.")}`;
         action.textContent = t("Sign out");
         action.href = "/cdn-cgi/access/logout";
         action.classList.remove("hidden");

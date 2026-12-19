@@ -94,8 +94,7 @@ const ES = {
     "Checking sign-in…": "Revisando la sesión…",
     "Sign in": "Entrar",
     "You need to sign in to manage tarps.": "Necesita entrar para administrar las lonas.",
-    "This account isn't on the admin list. Sign out and use an admin email.":
-        "Esta cuenta no es de administrador. Salga y entre con un correo de administrador.",
+    "Sign out and use an admin email.": "Salga y entre con un correo de administrador.",
     "Try again": "Intentar de nuevo",
     "Couldn't reach the server.": "No se pudo conectar con el servidor.",
     "Text too small or hard to read?": "¿La letra es muy chica o difícil de leer?",
@@ -243,6 +242,7 @@ const ES = {
 const ES_PATTERNS = [
     [/^No tarp with ID (.+)\.$/, "No hay ninguna lona con el número $1."],
     [/^Tarp (.+) already exists\.$/, "La lona $1 ya existe."],
+    [/^(.+) isn't on the admin list\.$/, "$1 no está en la lista de administradores."],
     [/^(Width|Length) must be a number of feet between 0 and (\d+)\.$/, (_, f, n) => `${f === "Width" ? "El ancho" : "El largo"} debe ser un número de pies entre 0 y ${n}.`],
     [/^(Type|Color|Weight) is too long \(max (\d+) characters\)\.$/, (_, f, n) => `${ES[f]}: es muy largo (máximo ${n} letras).`],
 ];

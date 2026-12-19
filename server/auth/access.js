@@ -37,18 +37,23 @@ export async function requireAdmin(request, env) {
     }
 
     const email = String(payload.email || "").toLowerCase();
-    if (!adminEmails(env).includes(email)) {
-        throw new HttpError(403, "This account isn't an admin.");
+    const allowed = adminEmails(env);
+    if (!allowed.length) {
+        throw new HttpError(503, "ADMIN_EMAILS isn't set yet. Add it in the Worker's Settings → Variables and Secrets.");
+    }
+    if (!allowed.includes(email)) {
+        throw new HttpError(403, `${email || "This account"} isn't on the admin list.`);
     }
     return { email };
 }
 
 /** Lower-cased list from the ADMIN_EMAILS variable. */
 export function adminEmails(env) {
+    // Forgiving on purpose: commas, semicolons, spaces or new lines, with or without quotes.
     return String(env.ADMIN_EMAILS || "")
-        .split(",")
-        .map((e) => e.trim().toLowerCase())
-        .filter(Boolean);
+        .split(/[\s,;]+/)
+        .map((e) => e.replace(/["'<>]/g, "").trim().toLowerCase())
+        .filter((e) => e.includes("@"));
 }
 
 function devAdminEmail(request, env) {
