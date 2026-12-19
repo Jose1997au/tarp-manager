@@ -66,56 +66,75 @@
     border-right: 1px solid var(--line);
 }
 
-/* ---------- Buttons (yellow like the original "Erase Notes" button) ---------- */
+/* ---------- Buttons: Amazon style (short rounded pills; yellow = main action) ---------- */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0.55rem 1.1rem;
-    border-radius: var(--radius);
-    border: 1px solid #9a9a9a;
-    background: #f2f2f2;
+    gap: 0.45rem;
+    min-height: 2.5rem;          /* 40px: compact but still easy to tap */
+    padding: 0.35rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--btn-line);
+    background: var(--btn);
+    box-shadow: var(--btn-shadow);
     color: var(--text);
-    font-weight: 700;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
-    transition: filter 0.15s, transform 0.05s;
+    transition: background 0.15s, transform 0.05s;
     -webkit-tap-highlight-color: transparent;
 }
 
-.btn:hover { filter: brightness(0.95); }
+.btn:hover { background: var(--btn-hover); }
 .btn:active { transform: scale(0.98); }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
 
 .btn--primary {
-    background: var(--yellow-grad);
-    border-color: var(--yellow-edge);
-    color: #222;
+    background: var(--btn-primary);
+    border-color: var(--btn-primary-line);
+    color: var(--btn-primary-text);
 }
 
+.btn--primary:hover { background: var(--btn-primary-hover); }
+
 .btn--danger {
-    background: var(--danger-soft);
-    border-color: var(--danger);
     color: var(--danger);
+    border-color: var(--danger);
+    background: var(--btn);
 }
+
+.btn--danger:hover { background: var(--danger-soft); }
 
 .btn--ghost {
     background: transparent;
     border-color: transparent;
+    box-shadow: none;
     color: var(--text-dim);
 }
 
 .btn--ghost:hover { background: var(--accent-soft); color: var(--text); }
 
 .btn--small {
-    min-height: 2.25rem;
-    padding: 0.3rem 0.8rem;
-    font-size: 0.875rem;
+    min-height: 2rem;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.85rem;
 }
 
 .btn--block { width: 100%; }
+
+/* Turned-off buttons are plain gray in both themes (faded yellow looks muddy in dark mode) */
+.btn:disabled,
+.btn:disabled:hover {
+    background: var(--surface-2);
+    border-color: var(--line);
+    color: var(--text-dim);
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
 
 .btn-row {
     display: flex;
@@ -148,10 +167,10 @@
 textarea.input,
 select.input {
     width: 100%;
-    min-height: 3rem;
-    padding: 0.6rem 0.8rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.8rem;
     border-radius: var(--radius);
-    border: 1px solid #9a9a9a;
+    border: 1px solid var(--border-strong);
     background: var(--input);
     font-size: max(1rem, 16px); /* 16px+ stops iPhone from zooming in */
 }
@@ -167,7 +186,7 @@ textarea.input {
 }
 
 .input[readonly] {
-    background: #f2f2f2;
+    background: var(--surface-2);
     color: var(--text-dim);
 }
 
@@ -201,18 +220,20 @@ textarea.input {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 3rem;
-    border-radius: var(--radius);
-    border: 1px solid #9a9a9a;
-    background: #f2f2f2;
+    min-height: 2.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--btn-line);
+    background: var(--btn);
+    box-shadow: var(--btn-shadow);
     cursor: pointer;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .segmented input:checked + span {
-    background: var(--yellow-grad);
-    border-color: var(--yellow-edge);
-    box-shadow: inset 0 0 0 2px var(--yellow-edge);
+    background: var(--btn-primary);
+    border-color: var(--btn-primary-hover);
+    color: var(--btn-primary-text);
+    box-shadow: inset 0 0 0 1px var(--btn-primary-hover);
 }
 
 .segmented input:focus-visible + span {
@@ -260,8 +281,8 @@ textarea.input {
 
 .notice {
     padding: 0.8rem 1rem;
-    background: #f4effa;
-    border: 1px solid #cdb8e6;
+    background: var(--notice-bg);
+    border: 1px solid var(--notice-line);
     border-radius: var(--radius);
 }
 
@@ -271,12 +292,12 @@ textarea.input {
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: 1rem;
-    background: #eee;
+    background: var(--skeleton);
 }
 
 /* ---------- Loading skeleton ---------- */
 .skeleton {
-    background: linear-gradient(90deg, #eee 0%, #f8f8f8 50%, #eee 100%);
+    background: linear-gradient(90deg, var(--skeleton) 0%, var(--surface-2) 50%, var(--skeleton) 100%);
     background-size: 200% 100%;
     animation: shimmer 1.2s infinite;
     min-height: 1.2em;
@@ -312,7 +333,7 @@ textarea.input {
 .dialog {
     border: 1px solid var(--line);
     border-radius: 10px;
-    background: #fff;
+    background: var(--panel);
     color: var(--text);
     padding: 1.25rem;
     width: min(92vw, 420px);

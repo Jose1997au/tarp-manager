@@ -19,7 +19,7 @@
     <script type="module" src="/js/pages/settings.js"></script>
 </head>
 <body>
-    <site-header heading="Display" banner></site-header>
+    <site-header heading="Display"></site-header>
 
     <main>
         <h2 class="section-title" data-i18n>Display Settings</h2>
@@ -29,6 +29,11 @@
             <section class="card">
                 <div class="card__header"><h2>Language · Idioma</h2></div>
                 <div class="segmented segmented--stack" id="language" role="radiogroup" aria-label="Language" data-i18n-attr="aria-label"></div>
+            </section>
+
+            <section class="card">
+                <div class="card__header"><h2 data-i18n>Appearance</h2></div>
+                <div class="segmented" id="theme" role="radiogroup" aria-label="Appearance" data-i18n-attr="aria-label"></div>
             </section>
 
             <section class="card">

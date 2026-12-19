@@ -2,27 +2,75 @@
    white page, dark header, purple gradient table headers, yellow buttons. */
 
 :root {
+    color-scheme: light;
     --page: #ffffff;
     --panel: #ffffff;
-    --row-alt: #dddddd;          /* striped table rows, from the original */
+    --row-alt: #dddddd;          /* striped rows, from the original */
+    --hover-row: #ece6f5;
+    --surface-2: #f2f2f2;        /* read-only boxes, chips, toggles */
     --input: #ffffff;
     --line: #bdbdbd;             /* table borders, from the original */
-    --rule: #8a8a8a;             /* the lines above/below section titles */
-    --text: #171519;
-    --text-dim: #5b5662;
+    --border-strong: #888c8c;    /* input borders */
+    --rule: #8a8a8a;             /* lines above/below section titles */
+    --text: #0f1111;
+    --text-dim: #565959;
     --dark: #171519;             /* header and footer */
     --on-dark: #ffffff;
     --header-grad: linear-gradient(0deg, #312d3c, #948da8);   /* "Tarp Profile" bar */
-    --yellow-grad: linear-gradient(0deg, #f0ff23, #faffb2);   /* buttons */
-    --yellow-edge: #b9c400;
-    --accent: #6b3fa0;           /* links, focus */
+    --accent: #6b3fa0;
     --accent-soft: rgba(107, 63, 160, 0.12);
-    --danger: #c8283f;
-    --danger-soft: rgba(200, 40, 63, 0.1);
+    --danger: #b12704;
+    --danger-soft: rgba(177, 39, 4, 0.08);
+    --notice-bg: #f4effa;
+    --notice-line: #cdb8e6;
+    --skeleton: #eeeeee;
+    --bar-bg: rgba(255, 255, 255, 0.96);
+    --switch-off: #cfcfcf;
 
-    --radius: 6px;
+    /* Buttons, Amazon style: yellow pill for the main action, white pill for the rest */
+    --btn-primary: #ffd814;
+    --btn-primary-line: #fcd200;
+    --btn-primary-hover: #f7ca00;
+    --btn-primary-text: #0f1111;
+    --btn: #ffffff;
+    --btn-line: #d5d9d9;
+    --btn-hover: #f7fafa;
+    --btn-shadow: 0 2px 5px rgba(213, 217, 217, 0.5);
+
+    --radius: 8px;
     --font: "Geom", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --max-width: 1100px;
+}
+
+/* Dark mode: set by js/prefs-boot.js as data-mode="dark" (from the Display setting or the phone) */
+html[data-mode="dark"] {
+    color-scheme: dark;
+    --page: #121015;
+    --panel: #1c1a21;
+    --row-alt: #25222b;
+    --hover-row: #2e2938;
+    --surface-2: #26232d;
+    --input: #16141a;
+    --line: #3a3642;
+    --border-strong: #5f5a68;
+    --rule: #4a4552;
+    --text: #eceaf0;
+    --text-dim: #aaa4b3;
+    --dark: #0b0a0d;
+    --header-grad: linear-gradient(0deg, #2a2633, #5d5670);
+    --accent: #c3a2f2;
+    --accent-soft: rgba(195, 162, 242, 0.16);
+    --danger: #ff8a7a;
+    --danger-soft: rgba(255, 138, 122, 0.12);
+    --notice-bg: #241f2e;
+    --notice-line: #4b3d63;
+    --skeleton: #26232d;
+    --bar-bg: rgba(18, 16, 21, 0.96);
+    --switch-off: #3a3642;
+    --btn: #26232d;
+    --btn-line: #46414f;
+    --btn-hover: #2f2b37;
+    --btn-shadow: none;
 }
 
 *,

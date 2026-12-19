@@ -49,7 +49,7 @@
         gap: 1rem;
         align-items: start;
     }
-    .settings-grid > :last-child { grid-column: 1 / -1; }
+    .settings-grid { grid-template-columns: 1fr 1fr; }
 
     main > .btn-row { max-width: 520px; margin: 0 auto; width: 100%; }
 }

@@ -13,7 +13,14 @@ export const DEFAULTS = {
     reduceMotion: false,
     longMessages: false,  // pop-up messages stay on screen longer
     lang: "auto",         // "auto" (follow the phone) | "en" | "es"
+    theme: "auto",        // "auto" (follow the phone) | "light" | "dark"
 };
+
+export const THEMES = [
+    { value: "auto", label: "Automatic" },
+    { value: "light", label: "Light mode" },
+    { value: "dark", label: "Dark mode" },
+];
 
 export const TEXT_SIZES = [
     { value: "normal", label: "Normal" },
@@ -58,6 +65,8 @@ export function apply(prefs) {
     set("bold", prefs.bold ? "on" : null);
     set("contrast", prefs.contrast ? "high" : null);
     set("motion", prefs.reduceMotion ? "reduce" : null);
+    const phoneDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+    root.dataset.mode = prefs.theme === "dark" || (prefs.theme === "auto" && phoneDark) ? "dark" : "light";
 }
 
 /** How long pop-up messages stay on screen. */

@@ -1,9 +1,9 @@
 // Shared header and footer, so the nav lives in one place instead of being copied into every page.
-// Layout follows the original site: page name, "Smart Scan" under it, a line, then the links.
+// Layout: "Smart Scan" brand, the page name, then tabs (current page underlined in yellow),
+// all over the purple stripe backdrop from the original site.
 //
-//   <site-header heading="Tarp Details" banner></site-header>   public nav (Home, About, Display)
-//   <site-header heading="Tarps" admin></site-header>           admin nav (Tarps, Scans, Display, Sign out)
-//   banner        -> shows the purple banner image under the header
+//   <site-header heading="Tarp Details"></site-header>   public tabs (Home, About, Display)
+//   <site-header heading="Tarps" admin></site-header>    admin tabs (Tarps, Scans, Display, Sign out)
 //   <site-footer></site-footer>
 
 import { el } from "../lib/dom.js";
@@ -38,16 +38,21 @@ class SiteHeader extends HTMLElement {
         const links = admin ? ADMIN_LINKS : PUBLIC_LINKS;
         const heading = this.getAttribute("heading") || "Smart Scan";
 
-        const header = el("header", { class: "site-header" }, [
-            el("h1", { class: "site-header__title", id: "page_heading", dataset: { i18nKey: heading } }, t(heading)),
-            el("span", { class: "site-header__sub" }, admin ? `Smart Scan · ${t("Admin")}` : "Smart Scan"),
-            el("hr", { class: "site-header__rule" }),
+        const brand = el("a", { class: "brand", href: admin ? "/admin/" : "/" }, [
+            el("img", { src: "/images/assets/EarthVector.png", alt: "", width: 28, height: 28 }),
+            "Smart Scan",
+            admin ? el("span", { class: "brand__tag" }, t("Admin")) : null,
+        ]);
+
+        const header = el("header", { class: "site-header" }, el("div", { class: "site-header__inner" }, [
+            brand,
+            el("h1", { class: "site-header__title", id: "page_heading" }, t(heading)),
             el("nav", { class: "site-nav", "aria-label": t("Main") },
                 links.map((l) => el("a", { href: l.href, id: l.id, "aria-current": isCurrent(l.href) ? "page" : null }, t(l.label)))
             ),
-        ]);
+        ]));
 
-        this.replaceWith(header, ...(this.hasAttribute("banner") ? [el("div", { class: "banner", role: "presentation" })] : []));
+        this.replaceWith(header);
     }
 }
 

@@ -20,7 +20,7 @@ and Access (admin login with emailed one-time codes).
 | Admin  | Opens a tarp → edits details, adds/deletes notes, adds a photo, deletes the tarp |
 | Admin  | **Add another tarp like this** → same details, next ID already filled in (fast for batches) |
 | Admin  | **Scans** → who scanned what, when, and roughly where (city only) |
-| Anyone | **Display** → English/Español, bigger text, bold text, high contrast, less movement, slower messages (saved per phone) |
+| Anyone | **Display** → English/Español, light/dark mode, bigger text, bold text, high contrast, less movement, slower messages (saved per phone) |
 
 The app shows **Mexican Spanish** automatically on phones set to Spanish (or pick it on the Display page).
 

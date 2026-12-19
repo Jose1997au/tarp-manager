@@ -1,63 +1,80 @@
-/* Page frame, like the original site: dark centered header (page title, "Smart Scan",
-   a line, the nav links), the big banner, the content, and a dark footer. */
+/* Page frame: header (brand, page title, tabs) over the purple stripe backdrop, content, footer. */
 
 .site-header {
-    background: var(--dark);
+    background: var(--dark) url("/images/assets/header-bg.webp") left center / cover no-repeat;
     color: var(--on-dark);
-    text-align: center;
-    padding: 0.75rem 1rem 0;
 }
 
-.site-header__title {
-    font-size: 1.6rem;
-    font-weight: 400;
-    line-height: 1.2;
+.site-header__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0.85rem 1rem 0;
 }
 
-.site-header__sub {
-    display: block;
-    font-weight: 700;
-    font-size: 0.85rem;
-    margin-top: 0.2rem;
-}
-
-.site-header__rule {
-    width: min(80%, 700px);
-    margin: 0.6rem auto 0;
-    border: 0;
-    border-top: 2px solid #494949;
-}
-
-.site-nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.5rem;
-    padding: 0.35rem 0 0.5rem;
-}
-
-.site-nav a {
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     color: var(--on-dark);
     text-decoration: none;
     font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+}
+
+.brand img {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+.brand__tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--btn-primary);
+    color: var(--btn-primary-text);
+}
+
+.site-header__title {
+    margin-top: 0.55rem;
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+/* Tabs along the bottom of the header; the current page gets a yellow underline */
+.site-nav {
+    display: flex;
+    gap: 0.25rem;
+    margin-top: 0.6rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.site-nav::-webkit-scrollbar { display: none; }
+
+.site-nav a {
+    flex: none;
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    font-weight: 700;
     font-size: 0.95rem;
-    padding: 0.55rem 0.85rem;
-    border-radius: var(--radius);
+    padding: 0.6rem 0.75rem 0.7rem;
+    border-bottom: 3px solid transparent;
     white-space: nowrap;
 }
 
-.site-nav a:hover { background: rgba(169, 169, 169, 0.35); }
+.site-nav a:hover { color: #fff; }
 
 .site-nav a[aria-current="page"] {
-    text-decoration: underline;
-    text-underline-offset: 6px;
-    text-decoration-thickness: 2px;
+    color: #fff;
+    border-bottom-color: var(--btn-primary);
 }
 
-.banner {
-    height: 8rem;
-    background: url("/images/assets/banner.webp") top center / cover no-repeat;
-}
+.site-nav a:last-child[id="sign_out"] { margin-left: auto; }
 
 main {
     flex: 1;
@@ -73,11 +90,11 @@ main {
 /* Title between two lines, like "Specifications" on the original site */
 .section-title {
     margin: 0 -1rem;
-    padding: 0.9rem 1rem;
+    padding: 0.8rem 1rem;
     border-top: 2px solid var(--rule);
     border-bottom: 2px solid var(--rule);
     text-align: center;
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: 400;
 }
 
@@ -87,14 +104,14 @@ main {
     text-align: center;
     font-weight: 700;
     font-size: 0.85rem;
-    padding: 1.75rem 1rem calc(1.75rem + env(safe-area-inset-bottom));
+    padding: 1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom));
 }
 
 /* ---------- PC ---------- */
 @media (min-width: 900px) {
+    .site-header__inner { padding: 1.25rem 2rem 0; }
     .site-header__title { font-size: 2.2rem; }
-    .banner { height: 16rem; }
+    .site-nav a { font-size: 1rem; padding: 0.7rem 1rem 0.8rem; }
     main { padding: 1.5rem 2rem 4rem; }
-    .section-title { margin: 0; border-left: 0; border-right: 0; }
-    .site-nav a { font-size: 1rem; }
+    .section-title { margin: 0; }
 }

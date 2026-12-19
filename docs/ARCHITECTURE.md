@@ -27,7 +27,7 @@ Cloudflare serves those files directly. Only `/api/*`, `/t/*` and `/tarp` go thr
 | I want to… | Edit |
 | --- | --- |
 | Add a new field to tarps (e.g. "status") | new `migrations/0003_….sql` → `server/lib/validate.js` → `server/db/tarps.js` (INSERT) → `server/lib/serialize.js` → `public/admin/tarp.html` + `js/pages/admin/editor/details-form.js` → `public/tarp.html` + `js/pages/tarp.js` |
-| Change colors / fonts | `public/css/base.css` (variables at the top) |
+| Change colors / fonts (light and dark) | `public/css/base.css`: `:root` is light mode, `html[data-mode="dark"]` is dark mode |
 | Fix or add a Spanish translation | `public/js/lib/i18n.js` (English text is the key; HTML uses `data-i18n`, JS uses `t("…")`) |
 | Change the Display settings (text sizes, contrast colors…) | `public/js/lib/prefs.js`, `public/css/accessibility.css`, `public/settings.html` |
 | Change the nav links | `public/js/components/site-chrome.js` |

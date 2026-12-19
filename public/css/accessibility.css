@@ -40,8 +40,12 @@ html[data-bold="on"] .spec dd { font-weight: 800; }
 
 /* ---------- High contrast: pure black on white, thicker lines ---------- */
 html[data-contrast="high"] {
+    --page: #fff;
+    --panel: #fff;
     --line: #000;
     --rule: #000;
+    --border-strong: #000;
+    --btn-line: #000;
     --text: #000;
     --text-dim: #000;
     --row-alt: #e6e6e6;
@@ -50,7 +54,22 @@ html[data-contrast="high"] {
     --danger: #a0001c;
 }
 
-html[data-contrast="high"] .banner { display: none; }
+/* High contrast in dark mode: pure white on black */
+html[data-contrast="high"][data-mode="dark"] {
+    --page: #000;
+    --panel: #000;
+    --input: #000;
+    --btn: #000;
+    --line: #fff;
+    --rule: #fff;
+    --border-strong: #fff;
+    --btn-line: #fff;
+    --text: #fff;
+    --text-dim: #fff;
+    --row-alt: #1a1a1a;
+    --accent: #e0ccff;
+    --danger: #ffb3a8;
+}
 
 html[data-contrast="high"] .card,
 html[data-contrast="high"] .input,
@@ -61,8 +80,10 @@ html[data-contrast="high"] .spec,
 html[data-contrast="high"] .note,
 html[data-contrast="high"] .tarp-table td {
     border-width: 2px;
-    border-color: #000;
+    border-color: var(--line);
 }
+
+html[data-contrast="high"] .site-header { background: #000; }
 
 html[data-contrast="high"] a:not(.btn) {
     text-decoration: underline;
@@ -123,8 +144,8 @@ html[data-motion="reduce"] *::after {
     position: absolute;
     inset: 0;
     border-radius: 999px;
-    background: #cfcfcf;
-    border: 2px solid #8a8a8a;
+    background: var(--switch-off);
+    border: 2px solid var(--border-strong);
     transition: background 0.15s;
     pointer-events: none;
 }
@@ -144,8 +165,8 @@ html[data-motion="reduce"] *::after {
 }
 
 .switch input:checked + span {
-    background: var(--yellow-grad);
-    border-color: var(--yellow-edge);
+    background: var(--btn-primary);
+    border-color: var(--btn-primary-hover);
 }
 
 .switch input:checked + span::after { left: calc(100% - 1.75rem); }

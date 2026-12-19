@@ -1,7 +1,7 @@
 // Display settings page (/settings). Changes apply instantly and are saved on this phone.
 
 import { $, el, queryParam, setChildren } from "../lib/dom.js";
-import { TEXT_SIZES, loadPrefs, resetPrefs, savePrefs } from "../lib/prefs.js";
+import { TEXT_SIZES, THEMES, loadPrefs, resetPrefs, savePrefs } from "../lib/prefs.js";
 import { toast } from "../lib/toast.js";
 import { LANGUAGES, t } from "../lib/i18n.js";
 
@@ -41,8 +41,24 @@ function renderTextSizes(current) {
     ));
 }
 
+function renderThemes(current) {
+    setChildren($("theme"), THEMES.map(({ value, label }) =>
+        el("label", {}, [
+            el("input", {
+                type: "radio",
+                name: "theme",
+                value,
+                checked: value === current,
+                onchange: () => { savePrefs({ theme: value }); toast(t("Saved")); },
+            }),
+            el("span", {}, t(label)),
+        ])
+    ));
+}
+
 function render(prefs) {
     renderLanguages(prefs.lang);
+    renderThemes(prefs.theme);
     renderTextSizes(prefs.textSize);
     for (const key of SWITCHES) $(key).checked = Boolean(prefs[key]);
 }
