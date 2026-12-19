@@ -1,0 +1,32 @@
+# Cloudflare Pages config for Tarp Manager.
+# See docs/SETUP.md for how to create the database / KV namespace and fill in the IDs.
+
+name = "tarp-manager"
+compatibility_date = "2025-12-01"
+pages_build_output_dir = "public"
+
+# Tarps, notes and scan logs live here.
+[[d1_databases]]
+binding = "DB"
+database_name = "tarp-manager"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Tarp photos (compressed JPEGs) live here.
+[[kv_namespaces]]
+binding = "PHOTOS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+# Cloudflare Access settings (Zero Trust dashboard -> Access -> Applications).
+# Team domain looks like "yourteam.cloudflareaccess.com".
+ACCESS_TEAM_DOMAIN = "REPLACE_WITH_TEAM.cloudflareaccess.com"
+# "Application Audience (AUD) Tag" from the Access application's overview page.
+ACCESS_AUD = "REPLACE_WITH_ACCESS_AUD_TAG"
+
+# Secrets (set with `npx wrangler pages secret put NAME` or in the dashboard; never commit them,
+# this repo is public):
+#   ADMIN_EMAILS         - required. Comma-separated emails allowed into /admin, e.g.
+#                          "you@gmail.com,dad@gmail.com,brother@gmail.com".
+#                          Must match the emails in the Cloudflare Access policy.
+#   DISCORD_WEBHOOK_URL  - optional. Posts a message to Discord on every NFC scan.

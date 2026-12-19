@@ -1,0 +1,10 @@
+# Copy this file to .dev.vars for local development (`npm run dev`).
+# .dev.vars is git-ignored.
+
+# Lets you use /admin on localhost without Cloudflare Access.
+# Only works when the request comes from localhost / 127.0.0.1.
+DEV_ADMIN_EMAIL=you@example.com
+ADMIN_EMAILS=you@example.com
+
+# Optional: test the Discord scan notification locally.
+# DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...

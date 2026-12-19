@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Smart Scan | Tarp</title>
+    <meta name="theme-color" content="#171519">
+    <link rel="icon" href="/images/assets/EarthVector.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&display=swap">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/public.css">
+    <script type="module" src="/js/components/site-chrome.js"></script>
+    <script type="module" src="/js/pages/tarp.js"></script>
+</head>
+<body>
+    <site-header banner></site-header>
+
+    <main>
+        <!-- Shown while loading -->
+        <section id="loading" class="card" aria-busy="true">
+            <div class="skeleton" style="width: 40%; height: 1.6rem"></div>
+            <div class="specs" style="margin-top: 1rem">
+                <div class="skeleton" style="height: 3.6rem"></div>
+                <div class="skeleton" style="height: 3.6rem"></div>
+                <div class="skeleton" style="height: 3.6rem"></div>
+                <div class="skeleton" style="height: 3.6rem"></div>
+            </div>
+        </section>
+
+        <!-- Shown if the tarp can't be loaded -->
+        <section id="error" class="card hidden">
+            <h1>Tarp not found</h1>
+            <p class="muted" id="error_message" style="margin-top: 0.5rem"></p>
+            <a class="btn btn--block" href="/" style="margin-top: 1rem">Back to home</a>
+        </section>
+
+        <!-- The tarp -->
+        <div id="content" class="stack hidden">
+            <section class="card">
+                <div class="tarp-title">
+                    <div>
+                        <p class="eyebrow">Tarp ID</p>
+                        <h1 class="mono" id="tarp_id"></h1>
+                    </div>
+                    <a id="edit_link" class="btn btn--small hidden" href="#"><span data-icon="edit"></span>Edit</a>
+                </div>
+
+                <img id="tarp_photo" class="photo hidden" alt="Photo of this tarp">
+
+                <dl class="specs">
+                    <div class="spec"><dt>Size</dt><dd id="size"></dd></div>
+                    <div class="spec"><dt>Type</dt><dd id="type"></dd></div>
+                    <div class="spec"><dt>Color</dt><dd id="color"></dd></div>
+                    <div class="spec"><dt>Weight</dt><dd id="weight"></dd></div>
+                </dl>
+            </section>
+
+            <section class="card">
+                <div class="card__header">
+                    <h2>Notes</h2>
+                </div>
+                <ul id="notes" class="note-list"></ul>
+            </section>
+
+            <p class="center small muted" id="updated"></p>
+        </div>
+    </main>
+
+    <site-footer></site-footer>
+</body>
+</html>

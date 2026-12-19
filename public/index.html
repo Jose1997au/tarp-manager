@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Smart Scan | Tarp Manager</title>
+    <meta name="theme-color" content="#171519">
+    <link rel="icon" href="/images/assets/EarthVector.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&display=swap">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/public.css">
+    <script type="module" src="/js/components/site-chrome.js"></script>
+    <script type="module" src="/js/pages/home.js"></script>
+</head>
+<body>
+    <site-header banner></site-header>
+
+    <main>
+        <section class="card hero">
+            <span class="hero__icon" data-icon="scan"></span>
+            <h1>Scan a tarp to see its details</h1>
+            <p class="muted">
+                Every tarp has an NFC tag sewn in. Hold the top of your phone near the tag and its
+                size, type and notes pop up. No app needed.
+            </p>
+        </section>
+
+        <section class="card">
+            <form id="lookup_form" class="lookup">
+                <label class="field">
+                    <span>Have a tarp ID?</span>
+                    <input class="input mono" id="lookup_id" name="id" placeholder="e.g. 1020-A1"
+                           autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+                </label>
+                <button class="btn btn--primary" type="submit">Look up</button>
+            </form>
+        </section>
+
+        <p class="center small muted">
+            Family admin? <a href="/admin/">Sign in to manage tarps</a>
+        </p>
+    </main>
+
+    <site-footer></site-footer>
+</body>
+</html>

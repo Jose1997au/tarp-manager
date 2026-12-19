@@ -1,0 +1,14 @@
+{
+    "name": "Smart Scan Admin",
+    "short_name": "Tarps",
+    "description": "Add, edit and remove tarps.",
+    "start_url": "/admin/",
+    "scope": "/admin/",
+    "display": "standalone",
+    "background_color": "#171519",
+    "theme_color": "#171519",
+    "icons": [
+        { "src": "/images/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "/images/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    ]
+}

@@ -1,64 +1,20 @@
+// Backwards compatibility with the original app's tag format: /tarp?id=1020-A1&scan
+// New tags use /t/1020-A1 instead (see functions/t/[id].js). Either way the scan is logged
+// and the normal tarp page (public/tarp.html) is shown.
+
+import { TARP_ID_PATTERN } from "../server/lib/validate.js";
+import { logScan } from "../server/lib/scan.js";
+
 export async function onRequest(context) {
-  const { request, env, waitUntil } = context;
-  const url = new URL(request.url);
+    const url = new URL(context.request.url);
+    const id = String(url.searchParams.get("id") || "").trim().toUpperCase();
 
-  const tarpID = url.searchParams.get("id");
-  const fromScan = url.searchParams.has("scan");
-  if (!fromScan) return context.next();
-  if (!tarpID) {
-    return new Response("Missing tarp ID", { status: 400 });
-  }
-
-  const ip =
-    request.headers.get("CF-Connecting-IP") ||
-    request.headers.get("x-forwarded-for") ||
-    "unknown";
-
-  const ua = request.headers.get("User-Agent") || "unknown";
-  const cf = request.cf || {};
-
-  if (env.DISCORD_WEBHOOK_URL) {
-    waitUntil(
-      fetch(env.DISCORD_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-            embeds: [
-                {
-                    title: "NFC Scan",
-                    color: 0x3498db,
-                    fields: [
-                        {
-                            name: "Tarp ID",
-                            value: tarpID,
-                            inline: true,
-                        },
-                        {
-                            name: "Location",
-                            value: `${cf.city || "?"}, ${cf.region || "?"}, ${cf.country || "?"}`,
-                            inline: true,
-                        },
-                        {
-                            name: "IP",
-                            value: ip,
-                            inline: true,
-                        },
-                        {
-                            name: "User Agent",
-                            value: ua,
-                            inline: true,
-                        }
-                    ],
-                    footer: {
-                        text: "Tarp Manager • NFC Scan"
-                    },
-                    timestamp: new Date().toISOString()
-                }
-            ]
-        })
-      })
-    );
-  }
-
-  return context.next();
+    if (url.searchParams.has("scan") && TARP_ID_PATTERN.test(id)) {
+        try {
+            await logScan(context, id);
+        } catch (err) {
+            console.error("Could not log scan:", err);
+        }
+    }
+    return context.next();
 }

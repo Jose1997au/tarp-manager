@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Smart Scan | Edit tarp</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#171519">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/images/assets/EarthVector.ico">
+    <link rel="manifest" href="/admin/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/images/assets/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&display=swap">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <script type="module" src="/js/components/site-chrome.js"></script>
+    <script type="module" src="/js/pages/admin/tarp-editor.js"></script>
+</head>
+<body>
+    <site-header admin></site-header>
+
+    <main>
+        <!-- Shown until we know who is signed in -->
+        <section id="gate" class="card gate">
+            <p id="gate_message" class="muted">Checking sign-in…</p>
+            <a id="gate_action" class="btn btn--primary hidden" href="/admin/">Sign in</a>
+        </section>
+
+        <div id="page" class="stack hidden">
+            <a class="back-link" href="/admin/"><span data-icon="back"></span>All tarps</a>
+
+            <div class="page-title">
+                <div>
+                    <p class="muted small" id="mode_label">Fill in what you know. Everything can be edited later.</p>
+                    <h1 id="title">New tarp</h1>
+                </div>
+                <a id="public_link" class="btn btn--small hidden" target="_blank" rel="noopener">View public page</a>
+            </div>
+
+            <div id="created_notice" class="notice hidden">
+                <strong>Tarp saved.</strong> Next step: write its NFC tag below, then add a photo if you want.
+            </div>
+
+            <!-- ===== Details ===== -->
+            <form id="details_form" class="card form-grid" novalidate>
+                <div class="card__header"><h2>Details</h2></div>
+
+                <div class="field">
+                    <span>Size (feet)</span>
+                    <div class="size-inputs">
+                        <input class="input" id="width_ft" name="width_ft" type="number" inputmode="decimal"
+                               min="0" step="any" placeholder="Width" aria-label="Width in feet">
+                        <span class="times">×</span>
+                        <input class="input" id="length_ft" name="length_ft" type="number" inputmode="decimal"
+                               min="0" step="any" placeholder="Length" aria-label="Length in feet">
+                        <span class="unit">ft</span>
+                    </div>
+                    <div class="chips quick-sizes" id="quick_sizes" aria-label="Common sizes"></div>
+                </div>
+
+                <div class="two-col">
+                    <label class="field">
+                        <span>Type</span>
+                        <input class="input" id="type" name="type" list="type_options" placeholder="e.g. Top"
+                               autocomplete="off" maxlength="60">
+                    </label>
+                    <label class="field">
+                        <span>Color</span>
+                        <input class="input" id="color" name="color" list="color_options" placeholder="e.g. White"
+                               autocomplete="off" maxlength="60">
+                    </label>
+                </div>
+                <datalist id="type_options"></datalist>
+                <datalist id="color_options"></datalist>
+
+                <fieldset class="field" style="border: 0; padding: 0; margin: 0">
+                    <legend>Weight</legend>
+                    <div class="segmented" id="weight_options">
+                        <label><input type="radio" name="weight" value="Light"><span>Light</span></label>
+                        <label><input type="radio" name="weight" value="Medium"><span>Medium</span></label>
+                        <label><input type="radio" name="weight" value="Heavy"><span>Heavy</span></label>
+                    </div>
+                </fieldset>
+
+                <label class="field">
+                    <span>Tarp ID</span>
+                    <input class="input mono" id="tarp_id" name="id" autocomplete="off" autocapitalize="characters"
+                           spellcheck="false" maxlength="32" placeholder="Picked automatically">
+                    <small class="hint" id="id_hint">Filled in automatically from the size. You can change it before saving.</small>
+                </label>
+
+                <label class="field" id="first_note_field">
+                    <span>Note (optional)</span>
+                    <textarea class="input" id="first_note" maxlength="2000"
+                              placeholder="Anything worth knowing: repairs, where it's stored…"></textarea>
+                </label>
+
+                <button class="btn btn--primary btn--block" id="save_btn" type="submit">Save tarp</button>
+            </form>
+
+            <!-- ===== Everything below only shows for a tarp that already exists ===== -->
+            <div id="existing_sections" class="stack hidden">
+
+                <section class="card" id="nfc_card">
+                    <div class="card__header"><h2>NFC tag</h2></div>
+                    <div class="tag-link">
+                        <code id="tag_url"></code>
+                        <button class="btn btn--small" id="copy_link_btn" type="button"><span data-icon="copy"></span>Copy</button>
+                    </div>
+                    <div id="nfc_idle">
+                        <button class="btn btn--primary btn--block" id="write_tag_btn" type="button">
+                            <span data-icon="nfc"></span>Write to NFC tag
+                        </button>
+                        <p class="hint hidden" id="nfc_unsupported" style="margin-top: 0.6rem">
+                            This browser can't write tags. On an Android phone, open this page in Chrome.
+                            On an iPhone, copy the link above into an NFC app (like "NFC Tools") and write it from there.
+                        </p>
+                    </div>
+                    <div id="nfc_waiting" class="nfc-waiting hidden">
+                        <span data-icon="nfc"></span>
+                        <strong>Hold the tag to the back of your phone…</strong>
+                        <button class="btn btn--ghost btn--small" id="cancel_write_btn" type="button">Cancel</button>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card__header"><h2>Photo</h2></div>
+                    <div class="photo-wrap" id="photo_wrap"></div>
+                    <input type="file" id="photo_input" accept="image/*" class="visually-hidden">
+                    <div class="btn-row">
+                        <button class="btn" id="photo_btn" type="button"><span data-icon="camera"></span><span id="photo_btn_label">Add photo</span></button>
+                        <button class="btn btn--danger hidden" id="remove_photo_btn" type="button">Remove</button>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card__header"><h2>Notes</h2><span class="small muted">Anyone who scans can read these</span></div>
+                    <form id="note_form" class="stack" style="gap: 0.6rem; margin-bottom: 1rem">
+                        <textarea class="input" id="note_body" maxlength="2000" placeholder="Add a note…" required></textarea>
+                        <button class="btn btn--primary" type="submit" id="add_note_btn"><span data-icon="plus"></span>Add note</button>
+                    </form>
+                    <ul class="note-list" id="notes"></ul>
+                </section>
+
+                <section class="card">
+                    <div class="card__header">
+                        <h2>Recent scans</h2>
+                        <a class="small" id="all_scans_link" href="/admin/scans">See all</a>
+                    </div>
+                    <ul class="scan-list" id="scans"></ul>
+                </section>
+
+                <a class="btn btn--block" id="duplicate_btn" href="#"><span data-icon="plus"></span>Add another tarp like this</a>
+
+                <section class="card danger-zone">
+                    <div class="card__header"><h2>Delete</h2></div>
+                    <p class="muted small" style="margin-bottom: 0.75rem">
+                        Removes this tarp, its notes and photo. The scan history is kept.
+                        If the tag is scanned later it will say "Tarp not found".
+                    </p>
+                    <button class="btn btn--danger btn--block" id="delete_btn" type="button"><span data-icon="trash"></span>Delete tarp</button>
+                </section>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+/* Page frame: header, banner, main column, footer. */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(23, 21, 25, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+.site-header__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text);
+    text-decoration: none;
+    margin-right: auto;
+    min-width: 0;
+}
+
+.brand img {
+    width: 32px;
+    height: 32px;
+    flex: none;
+}
+
+.brand__name {
+    white-space: nowrap;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.brand__sub {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    font-weight: 400;
+}
+
+.site-nav {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.site-nav a {
+    white-space: nowrap;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 0.45rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+    color: var(--text);
+    background: var(--accent-soft);
+}
+
+.banner {
+    height: clamp(70px, 16vw, 130px);
+    background: url("/images/assets/banner.webp") center / cover no-repeat;
+    border-bottom: 1px solid var(--line);
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 1.25rem 1rem 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.page-title {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.page-title p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+.site-footer {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: rgba(23, 21, 25, 0.92);
+}
+
+/* Narrow phones: tighter nav so the header stays on one line */
+@media (max-width: 420px) {
+    .site-header__inner { gap: 0.4rem; padding: 0.6rem 0.75rem; }
+    .site-nav a { padding: 0.4rem 0.5rem; font-size: 0.85rem; }
+    .brand__sub { display: none; }
+}
