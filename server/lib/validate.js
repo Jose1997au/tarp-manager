@@ -53,6 +53,13 @@ export function cleanTarpFields(input, { partial = false } = {}) {
     return out;
 }
 
+/** Display name for a profile. Empty means "no name" (the email is shown instead). */
+export function cleanDisplayName(raw) {
+    const name = String(raw ?? "").replace(/\s+/g, " ").trim();
+    if (name.length > 60) throw new HttpError(400, "Name is too long (max 60 characters).");
+    return name || null;
+}
+
 export function cleanNoteBody(raw) {
     const body = String(raw ?? "").trim();
     if (!body) throw new HttpError(400, "Note can't be empty.");

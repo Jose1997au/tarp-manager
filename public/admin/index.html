@@ -32,8 +32,6 @@
         </section>
 
         <div id="page" class="stack hidden">
-            <h2 class="section-title" data-i18n>All Tarps</h2>
-
             <div class="toolbar">
                 <label class="search">
                     <span class="visually-hidden" data-i18n>Search tarps</span>
@@ -41,7 +39,7 @@
                     <input class="input" id="search" type="search" placeholder="Search ID, size, color, type…" data-i18n-attr="placeholder"
                            autocomplete="off" autocapitalize="off" spellcheck="false">
                 </label>
-                <a class="btn btn--primary toolbar__add" href="/admin/tarp?new"><span data-icon="plus"></span><span data-i18n>Add tarp</span></a>
+                <a class="btn btn--primary toolbar__add" href="/admin/tarp?new" data-page-action><span data-icon="plus"></span><span data-i18n>Add tarp</span></a>
             </div>
             <div class="chips" id="type_filters" role="group" aria-label="Filter by type" data-i18n-attr="aria-label"></div>
 

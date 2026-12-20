@@ -205,6 +205,7 @@
 
 .scan-list li {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 1rem;
     padding: 0.8rem 1rem;
@@ -241,5 +242,34 @@
     .editor-grid:has(.editor-side.hidden) {
         grid-template-columns: minmax(0, 640px);
         justify-content: center;
+    }
+}
+
+/* ---------- Profile page ---------- */
+.profile-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.profile-photo__current {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+@media (min-width: 900px) {
+    .profile-grid {
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr);
+        align-items: start;
     }
 }

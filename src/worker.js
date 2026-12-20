@@ -14,6 +14,8 @@ import * as legacyTarpPage from "../routes/tarp.js";
 import * as publicTarp from "../routes/api/tarps/[id]/index.js";
 import * as publicTarpPhoto from "../routes/api/tarps/[id]/photo.js";
 import * as adminMe from "../routes/api/admin/me.js";
+import * as adminMyAvatar from "../routes/api/admin/me/avatar.js";
+import * as adminUserAvatar from "../routes/api/admin/users/[id]/avatar.js";
 import * as adminNextId from "../routes/api/admin/next-id.js";
 import * as adminScans from "../routes/api/admin/scans.js";
 import * as adminTarps from "../routes/api/admin/tarps/index.js";
@@ -29,6 +31,8 @@ const ROUTES = [
     ["/api/tarps/:id", publicTarp],
     ["/api/tarps/:id/photo", publicTarpPhoto],
     ["/api/admin/me", adminMe],
+    ["/api/admin/me/avatar", adminMyAvatar],
+    ["/api/admin/users/:id/avatar", adminUserAvatar],
     ["/api/admin/next-id", adminNextId],
     ["/api/admin/scans", adminScans],
     ["/api/admin/tarps", adminTarps],

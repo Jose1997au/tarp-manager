@@ -3,13 +3,18 @@
 
 import { tarpExists } from "../db/tarps.js";
 import { recordScan } from "../db/scans.js";
+import { ensureSchema } from "../db/schema.js";
+import { optionalAdmin } from "../auth/access.js";
 
 export async function logScan(context, tarpId) {
     const { request, env } = context;
-    if (!env.DB || !(await tarpExists(env.DB, tarpId))) return;
+    if (!env.DB) return;
+    await ensureSchema(env.DB);
+    if (!(await tarpExists(env.DB, tarpId))) return;
 
     const cf = request.cf || {};
-    const tasks = [recordScan(env.DB, tarpId, cf)];
+    const admin = await optionalAdmin(request, env); // null for regular visitors
+    const tasks = [recordScan(env.DB, tarpId, cf, admin?.email ?? null)];
     if (env.DISCORD_WEBHOOK_URL) tasks.push(notifyDiscord(env.DISCORD_WEBHOOK_URL, request, tarpId));
 
     // Don't make the person scanning wait for logging.

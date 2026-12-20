@@ -33,6 +33,50 @@ export function publicTarp(row, notes = []) {
     };
 }
 
+// ---------- People (admin area only; emails are never sent to the public) ----------
+
+export function avatarUrl(userId, version) {
+    if (!userId || version == null) return null;
+    return `/api/admin/users/${userId}/avatar?v=${version}`;
+}
+
+/** A signed-in admin's own profile. */
+export function userProfile(row) {
+    return {
+        id: row.id,
+        email: row.email,
+        display_name: row.display_name || null,
+        avatar_url: avatarUrl(row.id, row.avatar_version),
+    };
+}
+
+/** Small "who" object shown next to notes and scans. */
+function person(email, id, name, avatarVersion) {
+    if (!email) return null;
+    return { email, name: name || null, avatar_url: avatarUrl(id, avatarVersion) };
+}
+
+export function adminNote(n) {
+    return {
+        id: n.id,
+        body: n.body,
+        created_at: n.created_at,
+        author: person(n.author, n.author_id, n.author_name, n.author_avatar_version),
+    };
+}
+
+export function adminScan(s) {
+    return {
+        id: s.id,
+        tarp_id: s.tarp_id,
+        scanned_at: s.scanned_at,
+        city: s.city,
+        region: s.region,
+        country: s.country,
+        scanned_by: person(s.scanned_by, s.scanner_id, s.scanner_name, s.scanner_avatar_version),
+    };
+}
+
 /** What admins see in lists (no notes, plus counts). */
 export function adminTarpSummary(row) {
     return {
@@ -49,7 +93,7 @@ export function adminTarpSummary(row) {
 export function adminTarpDetail(row, notes = [], scans = []) {
     return {
         ...adminTarpSummary(row),
-        notes,
-        recent_scans: scans,
+        notes: notes.map(adminNote),
+        recent_scans: scans.map(adminScan),
     };
 }

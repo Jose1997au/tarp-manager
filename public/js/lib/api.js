@@ -55,6 +55,9 @@ export const publicApi = {
 /** Calls that need an admin login. */
 export const adminApi = {
     me: () => request("/api/admin/me"),
+    updateMe: (data) => request("/api/admin/me", { method: "PATCH", body: data }),
+    uploadAvatar: (blob) => request("/api/admin/me/avatar", { method: "PUT", body: blob }),
+    deleteAvatar: () => request("/api/admin/me/avatar", { method: "DELETE" }),
 
     listTarps: () => request("/api/admin/tarps").then((d) => d.tarps),
     getTarp: (id) => request(`/api/admin/tarps/${enc(id)}`).then((d) => d.tarp),

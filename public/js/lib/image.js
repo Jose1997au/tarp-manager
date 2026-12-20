@@ -26,6 +26,24 @@ export async function compressPhoto(file) {
     }
 }
 
+/** Square profile picture: crops the middle of the photo to 320 × 320. */
+export async function compressAvatar(file) {
+    if (!file.type.startsWith("image/")) throw new Error(t("That file isn't an image."));
+    const bitmap = await loadBitmap(file);
+    const side = Math.min(bitmap.width, bitmap.height);
+    const SIZE = 320;
+    const canvas = document.createElement("canvas");
+    canvas.width = SIZE;
+    canvas.height = SIZE;
+    canvas.getContext("2d").drawImage(
+        bitmap,
+        (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, // middle square of the photo
+        0, 0, SIZE, SIZE
+    );
+    bitmap.close?.();
+    return toBlob(canvas, 0.85);
+}
+
 async function loadBitmap(file) {
     if ("createImageBitmap" in window) {
         // imageOrientation keeps phone photos the right way up

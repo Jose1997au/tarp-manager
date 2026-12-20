@@ -22,7 +22,9 @@ const likeId = (queryParam("like") || "").toUpperCase();
 async function setupCreate(allTarps) {
     document.title = `Smart Scan | ${t("New tarp")}`;
     const template = likeId ? allTarps.find((t) => t.id === likeId) : null;
+    $("page_heading").textContent = t("New tarp");
     if (template) $("mode_label").textContent = t("Copying details from {id}", { id: template.id });
+    else $("mode_label").classList.add("hidden");
 
     setupDetailsForm({
         mode: "create",
@@ -40,15 +42,16 @@ async function setupEdit(allTarps) {
         tarp = await adminApi.getTarp(editId);
     } catch (err) {
         $("details_form").classList.add("hidden");
-        $("mode_label").textContent = t("Not found");
+        $("page_heading").textContent = t("Not found");
+        $("mode_label").textContent = err.message;
         toastError(err.message);
         return;
     }
 
     document.title = `Smart Scan | ${tarp.id}`;
-    $("mode_label").textContent = t("Editing tarp");
-    $("title").textContent = tarp.id;
-    $("title").classList.add("mono");
+    $("page_heading").textContent = tarp.id;
+    $("page_heading").classList.add("mono");
+    $("mode_label").classList.add("hidden");
     $("public_link").href = `/tarp?id=${encodeURIComponent(tarp.id)}`;
     $("public_link").classList.remove("hidden");
     $("existing_sections").classList.remove("hidden");

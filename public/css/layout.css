@@ -1,14 +1,21 @@
-/* Page frame: header (brand, page title, tabs) over the purple stripe backdrop, content, footer. */
+/* Page frame, Amazon MTurk style:
+   one compact top bar (brand · tabs · your picture/name · Sign out) over the purple stripes,
+   then the page title on the left of the content with its main buttons on the right. */
 
 .site-header {
     background: var(--dark) url("/images/assets/header-bg.webp") left center / cover no-repeat;
     color: var(--on-dark);
+    border-bottom: 3px solid var(--btn-primary);   /* thin yellow edge between the dark bar and the page */
 }
 
-.site-header__inner {
+.topbar {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 0.85rem 1rem 0;
+    padding: 0.55rem 1rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1.5rem;
 }
 
 .brand {
@@ -18,8 +25,8 @@
     color: var(--on-dark);
     text-decoration: none;
     font-weight: 700;
-    font-size: 0.9rem;
-    letter-spacing: 0.02em;
+    font-size: 1rem;
+    padding: 0.25rem 0;
 }
 
 .brand img {
@@ -28,7 +35,7 @@
 }
 
 .brand__tag {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -38,18 +45,41 @@
     color: var(--btn-primary-text);
 }
 
-.site-header__title {
-    margin-top: 0.55rem;
-    font-size: 1.7rem;
-    font-weight: 600;
-    line-height: 1.15;
+/* Right side: your picture + name, then the red Sign out button */
+.account {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
 }
 
-/* Tabs along the bottom of the header; the current page gets a yellow underline */
+.account__user {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--on-dark);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem 0.2rem 0.2rem;
+    border-radius: 999px;
+}
+
+.account__user:hover { background: rgba(255, 255, 255, 0.12); }
+
+.account__name {
+    max-width: 14rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Tabs; the current page gets a yellow underline */
 .site-nav {
+    order: 3;              /* phones: its own row under the brand */
+    flex-basis: 100%;
     display: flex;
     gap: 0.25rem;
-    margin-top: 0.6rem;
     overflow-x: auto;
     scrollbar-width: none;
 }
@@ -58,11 +88,11 @@
 
 .site-nav a {
     flex: none;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 255, 255, 0.8);
     text-decoration: none;
     font-weight: 700;
     font-size: 0.95rem;
-    padding: 0.6rem 0.75rem 0.7rem;
+    padding: 0.55rem 0.75rem 0.6rem;
     border-bottom: 3px solid transparent;
     white-space: nowrap;
 }
@@ -73,8 +103,6 @@
     color: #fff;
     border-bottom-color: var(--btn-primary);
 }
-
-.site-nav a:last-child[id="sign_out"] { margin-left: auto; }
 
 main {
     flex: 1;
@@ -87,15 +115,38 @@ main {
     gap: 1rem;
 }
 
-/* Title between two lines, like "Specifications" on the original site */
+/* Page title row: title left, main buttons right */
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+
+.page-head h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.page-head__actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.page-head__actions:empty { display: none; }
+
+.page-head .back-link { flex-basis: 100%; }
+
+.page-note { margin-top: -0.6rem; }
+
+/* Sub-headings inside a page ("Specifications", "Tarp Notes") */
 .section-title {
-    margin: 0 -1rem;
-    padding: 0.8rem 1rem;
-    border-top: 2px solid var(--rule);
-    border-bottom: 2px solid var(--rule);
-    text-align: center;
-    font-size: 1.5rem;
-    font-weight: 400;
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--line);
 }
 
 .site-footer {
@@ -107,11 +158,18 @@ main {
     padding: 1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom));
 }
 
-/* ---------- PC ---------- */
+/* Phones: only the picture in the top bar (the name is on the Profile page) */
+@media (max-width: 600px) {
+    .account__name { display: none; }
+    .account__user { padding: 0.15rem; }
+}
+
+/* ---------- PC: everything on one row, like MTurk ---------- */
 @media (min-width: 900px) {
-    .site-header__inner { padding: 1.25rem 2rem 0; }
-    .site-header__title { font-size: 2.2rem; }
-    .site-nav a { font-size: 1rem; padding: 0.7rem 1rem 0.8rem; }
+    .topbar { padding: 0 2rem; flex-wrap: nowrap; }
+    .site-nav { order: 1; flex-basis: auto; margin-top: 0; }
+    .account { order: 2; }
+    .site-nav a { padding: 1rem 0.9rem 0.85rem; }
     main { padding: 1.5rem 2rem 4rem; }
-    .section-title { margin: 0; }
+    .page-head h1 { font-size: 1.9rem; }
 }

@@ -78,3 +78,10 @@ test("the 403 message names the signed-in email; empty list -> 503", async () =>
         { status: 403, message: "stranger@example.com isn't on the admin list." });
     await assert.rejects(requireAdmin(req(await makeToken({ email: "dad@example.com" })), { ...env, ADMIN_EMAILS: "" }), { status: 503 });
 });
+
+test("optionalAdmin: admin on a signed-in phone, null for visitors (used to label scans)", async () => {
+    const { optionalAdmin } = await import("../server/auth/access.js");
+    assert.equal((await optionalAdmin(req(await makeToken({ email: "dad@example.com" })), env)).email, "dad@example.com");
+    assert.equal(await optionalAdmin(req(null), env), null);
+    assert.equal(await optionalAdmin(req(await makeToken({ email: "stranger@example.com" })), env), null);
+});

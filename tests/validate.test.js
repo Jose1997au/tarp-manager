@@ -26,3 +26,11 @@ test("ID prefix follows the original naming (10 x 20 -> 1020-A)", () => {
     assert.equal(idPrefixForSize(10, 20), "1020-A");
     assert.equal(idPrefixForSize(null, null), "T-");
 });
+
+import { cleanDisplayName } from "../server/lib/validate.js";
+
+test("display names: trimmed, empty means none, max 60", () => {
+    assert.equal(cleanDisplayName("  Jose   Aquino "), "Jose Aquino");
+    assert.equal(cleanDisplayName("   "), null);
+    assert.throws(() => cleanDisplayName("x".repeat(61)), { status: 400 });
+});

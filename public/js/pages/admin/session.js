@@ -5,6 +5,7 @@ import { $, el } from "../../lib/dom.js";
 import { adminApi } from "../../lib/api.js";
 import { hydrateIcons } from "../../lib/icons.js";
 import { t } from "../../lib/i18n.js";
+import { setHeaderUser } from "../../components/site-chrome.js";
 
 const HINT_KEY = "tarp-display-hint-dismissed";
 
@@ -18,9 +19,11 @@ export async function startAdminPage() {
         const me = await adminApi.me();
         $("gate").classList.add("hidden");
         $("page").classList.remove("hidden");
+        setHeaderUser(me);
         showDisplayHint();
         return me;
     } catch (err) {
+        document.querySelector(".page-head__actions")?.classList.add("hidden");
         showGate(err);
         return new Promise(() => {}); // stop the page script here
     }

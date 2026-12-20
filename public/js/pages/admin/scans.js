@@ -13,6 +13,7 @@ async function main() {
     const tarp = (queryParam("tarp") || "").toUpperCase() || null;
     if (tarp) {
         $("scan_subtitle").textContent = t("Scans of tarp {id}", { id: tarp });
+        $("scan_subtitle").classList.remove("hidden");
         $("clear_filter").classList.remove("hidden");
     }
 

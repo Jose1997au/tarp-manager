@@ -263,6 +263,23 @@ const ES = {
     "Each tarp gets its own ID and its own tag. Scan the tag and the tarp's info comes right up. That's it.":
         "Cada lona tiene su propio número y su propia etiqueta. Escanee la etiqueta y aparece la información de la lona. Así de fácil.",
 
+    // ---------- Profiles ----------
+    "Your profile": "Su perfil",
+    "Your Profile": "Su perfil",
+    "Your name and picture show on your notes and scans.": "Su nombre y foto aparecen en sus notas y escaneos.",
+    "Profile picture": "Foto de perfil",
+    "Add picture": "Agregar foto",
+    "Change picture": "Cambiar foto",
+    "Picture saved": "Foto guardada",
+    "Remove picture?": "¿Quitar la foto?",
+    "Account": "Cuenta",
+    "Email": "Correo",
+    "Display name": "Nombre",
+    "None (your email shows)": "Ninguno (se muestra su correo)",
+    "Save": "Guardar",
+    "Visitor": "Visitante",
+    "Name is too long (max 60 characters).": "El nombre es muy largo (máximo 60 letras).",
+
     // ---------- Times ----------
     "just now": "justo ahora",
     "{n} min ago": "hace {n} min",

@@ -32,9 +32,10 @@
         </section>
 
         <div id="page" class="stack hidden">
-            <a class="back-link" href="/admin/"><span data-icon="back"></span><span data-i18n>All tarps</span></a>
-
-            <h2 class="section-title"><span id="mode_label" data-i18n>New tarp</span> <span class="mono" id="title"></span></h2>
+            <a class="back-link" href="/admin/" data-breadcrumb><span data-icon="back"></span><span data-i18n>All tarps</span></a>
+            <p class="muted page-note" id="mode_label" data-i18n>New tarp</p>
+            <span class="hidden" id="title"></span>
+            <a id="public_link" class="btn btn--small hidden" target="_blank" rel="noopener" data-page-action data-i18n>View public page</a>
 
             <div class="editor-grid" id="editor_grid">
                 <div class="editor-main stack">
@@ -42,7 +43,6 @@
                     <form id="details_form" class="card form-grid" novalidate>
                         <div class="card__header">
                             <h2 data-i18n>Details</h2>
-                            <a id="public_link" class="card__action hidden" target="_blank" rel="noopener" data-i18n>View</a>
                         </div>
 
                         <div class="field">

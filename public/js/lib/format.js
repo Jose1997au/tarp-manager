@@ -28,11 +28,5 @@ export function formatPlace(scan) {
     return [scan.city, scan.region, scan.country].filter(Boolean).join(", ") || t("Unknown location");
 }
 
-/** Show "zgoat" instead of "zgoat@gmail.com" in notes. */
-export function shortName(email) {
-    if (!email) return "";
-    return email.split("@")[0];
-}
-
 /** Value or a dash, for empty spec fields. */
 export const orDash = (value) => (value === null || value === undefined || value === "" ? "—" : value);

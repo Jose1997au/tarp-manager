@@ -47,6 +47,15 @@ export async function requireAdmin(request, env) {
     return { email };
 }
 
+/** Same check as requireAdmin, but returns null instead of failing (used when logging scans). */
+export async function optionalAdmin(request, env) {
+    try {
+        return await requireAdmin(request, env);
+    } catch {
+        return null;
+    }
+}
+
 /** Lower-cased list from the ADMIN_EMAILS variable. */
 export function adminEmails(env) {
     // Forgiving on purpose: commas, semicolons, spaces or new lines, with or without quotes.

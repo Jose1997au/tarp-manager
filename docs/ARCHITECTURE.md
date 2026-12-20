@@ -33,15 +33,25 @@ Cloudflare serves those files directly. Only `/api/*`, `/t/*` and `/tarp` go thr
 | Change the nav links | `public/js/components/site-chrome.js` |
 | Change the dropdown suggestions (types, colors, sizes) | top of `js/pages/admin/editor/details-form.js` |
 | Change how IDs are generated | `suggestNextId` in `server/db/tarps.js` |
-| Change what the public can see | `publicTarp` in `server/lib/serialize.js` |
+| Change what the public can see | `publicTarp` in `server/lib/serialize.js` (note authors are admin-only on purpose) |
+| Change the top bar / tabs | `public/js/components/site-chrome.js` + `public/css/layout.css` |
+| Change how profile pictures look | `public/js/components/avatar.js` |
 | Add an API call | route file in `routes/api/…` + one line in `ROUTES` in `src/worker.js` + one line in `public/js/lib/api.js` |
 | Make notes private (admins only) | `publicTarp` in `server/lib/serialize.js` (stop sending `notes`) |
 
 ## Data
 
+- **users**: one row per admin (created the first time they open `/admin`): display name and
+  profile-picture version. Pictures live in KV as `avatar:<user id>`.
+- **Schema upgrades**: `server/db/schema.js` brings an older database up to date automatically on
+  the first request (the live database was created by pasting SQL into the D1 console, so
+  `wrangler d1 migrations` doesn't know about it). New columns/tables go there *and* in a new
+  `migrations/` file.
+
 - **tarps**: one row per tarp. `id` is permanent because it's written into the tag.
 - **notes**: many per tarp. Deleted with the tarp.
-- **scans**: one row per scan, city-level location only, auto-deleted after a year.
+- **scans**: one row per scan, city-level location only, auto-deleted after a year. `scanned_by` is
+  the admin's email when the scan came from a phone signed in to `/admin` (otherwise empty).
   Not deleted with the tarp.
 - **Photos**: Workers KV, key `photo:<ID>`. The browser shrinks them to ~150-350 KB before
   upload (`public/js/lib/image.js`). `tarps.photo_version` changes on every upload so the

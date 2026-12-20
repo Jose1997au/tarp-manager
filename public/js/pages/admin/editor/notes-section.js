@@ -3,7 +3,8 @@
 import { $, el, setChildren, withBusy } from "../../../lib/dom.js";
 import { adminApi } from "../../../lib/api.js";
 import { confirmDialog } from "../../../lib/dialog.js";
-import { formatDateTime, shortName } from "../../../lib/format.js";
+import { formatDateTime } from "../../../lib/format.js";
+import { avatar, personName } from "../../../components/avatar.js";
 import { icon } from "../../../lib/icons.js";
 import { toastError } from "../../../lib/toast.js";
 import { t } from "../../../lib/i18n.js";
@@ -19,9 +20,19 @@ export function setupNotesSection(tarp) {
             onclick: () => removeNote(note),
         }, [icon("trash"), t("Delete")]);
 
-        const meta = [formatDateTime(note.created_at), shortName(note.author)].filter(Boolean).join(" · ");
-        return el("li", { class: "note" }, [
-            el("div", { class: "note__body" }, [note.body, el("span", { class: "note__meta" }, meta)]),
+        // Who wrote it (picture + name, or email if they haven't set a name) and when.
+        const who = note.author
+            ? el("div", { class: "byline" }, [
+                avatar(note.author, { size: "2rem" }),
+                el("div", { class: "byline__text" }, [
+                    el("span", { class: "byline__name", title: note.author.email }, personName(note.author)),
+                    el("span", { class: "byline__meta" }, formatDateTime(note.created_at)),
+                ]),
+            ])
+            : el("span", { class: "note__meta" }, formatDateTime(note.created_at));
+
+        return el("li", { class: "note note--admin" }, [
+            el("div", { class: "note__main" }, [who, el("div", { class: "note__body" }, note.body)]),
             deleteBtn,
         ]);
     }
