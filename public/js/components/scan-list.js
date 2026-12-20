@@ -13,7 +13,10 @@ export function renderScanList(listEl, scans, { showTarp = false } = {}) {
         return;
     }
     setChildren(listEl, scans.map((scan) => {
-        const who = scan.scanned_by ? personName(scan.scanned_by) : t("Visitor");
+        // Admins: their name + a yellow ADMIN pill. Everyone else: a gray VISITOR pill.
+        const who = scan.scanned_by
+            ? [personName(scan.scanned_by), " ", el("span", { class: "pill" }, t("Admin"))]
+            : el("span", { class: "pill pill--gray" }, t("Visitor"));
         const where = [
             showTarp ? el("a", { class: "mono", href: `/admin/tarp?id=${encodeURIComponent(scan.tarp_id)}` }, scan.tarp_id) : null,
             showTarp ? " · " : null,

@@ -37,7 +37,7 @@ function tarpRow(tarp) {
         el("td", { class: "wide" }, dash(tv(tarp.type))),
         el("td", { class: "wide" }, dash(tv(tarp.color))),
         el("td", { class: "wide" }, dash(tv(tarp.weight))),
-        el("td", { class: "wide" }, String(tarp.note_count || 0)),
+        el("td", { class: "wide" }, tarp.note_count ? el("span", { class: "pill pill--gray pill--number" }, String(tarp.note_count)) : "—"),
         el("td", { class: "wide" }, lastScan),
     ]);
 }
@@ -49,8 +49,8 @@ function renderList() {
     const total = state.tarps.length;
 
     $("tarp_count").textContent = visible.length === total
-        ? t("Registered | {n}", { n: total })
-        : t("Showing {shown} of {total}", { shown: visible.length, total });
+        ? String(total)
+        : `${visible.length} / ${total}`;
 
     if (!total) {
         setChildren($("tarp_list"), emptyRow(t("No tarps yet.")));

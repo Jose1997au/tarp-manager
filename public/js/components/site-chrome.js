@@ -43,7 +43,7 @@ class SiteHeader extends HTMLElement {
         const brand = el("a", { class: "brand", href: admin ? "/admin/" : "/" }, [
             el("img", { src: "/images/assets/EarthVector.png", alt: "", width: 28, height: 28 }),
             el("span", { class: "brand__name" }, "Smart Scan"),
-            admin ? el("span", { class: "brand__tag" }, t("Admin")) : null,
+            admin ? el("span", { class: "pill" }, t("Admin")) : null,
         ]);
 
         const nav = el("nav", { class: "site-nav", "aria-label": t("Main") },

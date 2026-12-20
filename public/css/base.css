@@ -12,32 +12,34 @@
     --line: #bdbdbd;             /* table borders, from the original */
     --border-strong: #888c8c;    /* input borders */
     --rule: #8a8a8a;             /* lines above/below section titles */
-    --text: #0f1111;
-    --text-dim: #565959;
+    --text: #171519;             /* original text color */
+    --text-dim: #5b5662;
     --dark: #171519;             /* header and footer */
     --on-dark: #ffffff;
     --header-grad: linear-gradient(0deg, #312d3c, #948da8);   /* "Tarp Profile" bar */
     --accent: #6b3fa0;
     --accent-soft: rgba(107, 63, 160, 0.12);
-    --danger: #b12704;
-    --danger-soft: rgba(177, 39, 4, 0.08);
+    --danger: #d63b3b;           /* close to the original red toast */
+    --danger-soft: rgba(214, 59, 59, 0.1);
     --notice-bg: #f4effa;
     --notice-line: #cdb8e6;
     --skeleton: #eeeeee;
     --bar-bg: rgba(255, 255, 255, 0.96);
     --switch-off: #cfcfcf;
 
-    /* Buttons, Amazon style: yellow pill for the main action, white pill for the rest */
-    --btn-primary: #ffd814;
-    --btn-primary-line: #fcd200;
-    --btn-primary-hover: #f7ca00;
-    --btn-primary-text: #0f1111;
+    /* Buttons: rounded pills. Main action = the original yellow gradient, the rest are white. */
+    --yellow: #f0ff23;           /* solid yellow for underlines and edges */
+    --btn-primary: linear-gradient(0deg, #f0ff23, #faffb2);
+    --btn-primary-hover: linear-gradient(0deg, #e2f000, #f3ff8c);
+    --btn-primary-line: #b9c400;
+    --btn-primary-text: #171519;
     --btn: #ffffff;
     --btn-line: #d5d9d9;
     --btn-hover: #f7fafa;
     --btn-shadow: 0 2px 5px rgba(213, 217, 217, 0.5);
 
-    --radius: 8px;
+    --radius: 10px;              /* inputs */
+    --radius-card: 12px;         /* panels */
     --font: "Geom", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --max-width: 1100px;
 }
