@@ -40,7 +40,7 @@
     background: var(--btn);
     box-shadow: var(--btn-shadow);
     color: var(--text);
-    border-radius: 999px;
+    border-radius: var(--radius);
     padding: 0.3rem 0.9rem;
     min-height: 2rem;
     font-size: 0.875rem;
@@ -172,7 +172,7 @@
 
 .photo-placeholder {
     aspect-ratio: 16 / 9;
-    border-radius: 1rem;
+    border-radius: var(--radius-card);
     border: 2px dashed var(--line);
     display: flex;
     flex-direction: column;

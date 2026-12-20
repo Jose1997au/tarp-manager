@@ -5,7 +5,6 @@
 .site-header {
     background: var(--dark) url("/images/assets/header-bg.webp") left center / cover no-repeat;
     color: var(--on-dark);
-    border-bottom: 3px solid var(--yellow);   /* thin yellow edge between the dark bar and the page */
 }
 
 .topbar {
@@ -53,7 +52,7 @@
     font-size: 0.9rem;
     font-weight: 600;
     padding: 0.2rem 0.5rem 0.2rem 0.2rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
 }
 
 .account__user:hover { background: rgba(255, 255, 255, 0.12); }
